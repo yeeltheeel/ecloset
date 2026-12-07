@@ -274,7 +274,7 @@ fun EmptySelectCard(){
 	Card(
 		onClick = {},
 		modifier = Modifier
-			.width(100.dp)
+			.width(150.dp)
 			.height(100.dp),
 		colors = CardDefaults.cardColors(
 			containerColor = MaterialTheme.colorScheme.surfaceVariant,

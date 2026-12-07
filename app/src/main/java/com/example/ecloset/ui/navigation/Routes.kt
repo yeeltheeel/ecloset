@@ -20,6 +20,8 @@ import com.example.ecloset.ui.screens.user.AboutPage
 import com.example.ecloset.ui.screens.auth.LoginPage
 import com.example.ecloset.ui.screens.auth.RegistrationPage
 import com.example.ecloset.ui.screens.auth.OtpPage
+import com.example.ecloset.ui.screens.closet.EditItemPage
+import com.example.ecloset.ui.screens.outfits.EditOutfitPage
 import com.example.ecloset.user.local.viewmodels.UserViewModel
 
 object Routes {
@@ -31,6 +33,9 @@ object Routes {
 
 	const val CLOSET = "closet"
 	const val OUTFITS = "outfits"
+
+	const val EDIT_ITEM = "edit clothing"
+	const val EDIT_OUTFIT = "edit outfit"
 
 	const val USER_SETTINGS = "user profile"
 	const val ABOUT = "about"
@@ -93,6 +98,18 @@ fun NavActionHost(
 				modifier = modifier,
 				navController = navController,
 				snackbarHostState = snackbarHostState
+			)
+		}
+		composable(Routes.EDIT_ITEM) {
+			EditItemPage(
+				modifier = modifier,
+				navController = navController
+			)
+		}
+		composable(Routes.EDIT_OUTFIT) {
+			EditOutfitPage(
+				modifier = modifier,
+				navController = navController
 			)
 		}
 		composable(Routes.USER_SETTINGS) {

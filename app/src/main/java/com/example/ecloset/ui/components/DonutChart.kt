@@ -56,6 +56,17 @@ private val colors = listOf(
 	Color(0xFF8FAF9C)
 )
 
+private val shuffled_colors = listOf(
+	Color(0xFF6E5FA8),
+	Color(0xFF7FB88A),
+	Color(0xFF5B7FB0),
+	Color(0xFFC97C7C),
+	Color(0xFF6BA8C9),
+	Color(0xFFC97C9C),
+	Color(0xFFE0B15A),
+	Color(0xFFA97BC4),
+)
+
 data class DonutChartData(
 	val category: CategoryItem,
 	val units: Int,

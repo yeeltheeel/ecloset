@@ -64,6 +64,11 @@ sealed interface WeatherUiState {
 	) : WeatherUiState
 }
 
+data class WeatherState(
+	val weatherData: CurrentWeather? = null,
+	val error: Boolean = false
+)
+
 class WeatherViewModel : ViewModel() {
 	private val _state = MutableStateFlow<WeatherUiState>(WeatherUiState.Loading)
 	val state: StateFlow<WeatherUiState> = _state.asStateFlow()

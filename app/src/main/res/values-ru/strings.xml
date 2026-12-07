@@ -73,4 +73,11 @@
     <string name="theme_color_title">Цвет</string>
     <string name="theme_lumi_title">Режим</string>
     <string name="get_suggestions_prompt">Получить рекомендации</string>
+    <string name="item_title_text">Описание</string>
+    <string name="item_color_text">Цвет</string>
+    <string name="item_season_text">Сезон</string>
+    <string name="item_material_text">Материал</string>
+    <string name="load_more_prompt">Еще</string>
+    <string name="decline_prompt">Отменить</string>
+    <string name="remove_warning">Вы уверены? это действие нельзя будет отменить</string>
 </resources>

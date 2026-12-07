@@ -27,6 +27,17 @@ data class LocationInfo(
 	val longitude: Double
 )
 
+data class ThemePreference (
+	val themeDynamic: Boolean = false,
+	val themePreset: String = "Violet",
+	val themeMode: Luminance = Luminance.SYSTEM
+)
+
+data class ThemeState(
+	val theme: ThemePreference? = null,
+	val error: Boolean = false
+)
+
 data class UserState(
 	val user: UserInfo? = null,
 	val isLoading: Boolean = false,

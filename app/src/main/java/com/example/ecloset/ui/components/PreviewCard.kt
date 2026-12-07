@@ -12,12 +12,15 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -30,8 +33,12 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.DialogProperties
+import androidx.navigation.NavHostController
+import androidx.navigation.internal.NavContext
 import coil3.compose.AsyncImage
 import com.example.ecloset.R
+import com.example.ecloset.ui.navigation.Routes
 import com.example.ecloset.user.data.Presets.clothesCategories
 import com.example.ecloset.user.local.CategoryItem
 import com.example.ecloset.user.local.ClosetItemData
@@ -42,7 +49,8 @@ import com.example.ecloset.user.data.Presets.colorList
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PreviewGridCard(
-	data: PreviewCardData
+	data: PreviewCardData,
+	navController: NavHostController
 ){
 	var showDetails by remember { mutableStateOf(false) }
 
@@ -139,17 +147,22 @@ fun PreviewGridCard(
 			},
 			content = {
 				CardDetails(
-					data = data
+					data = data,
+					navController = navController
 				)
 			}
 		)
 	}
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CardDetails(
-	data: PreviewCardData
+	data: PreviewCardData,
+	navController: NavHostController
 ){
+	var showDialog by remember { mutableStateOf(false) }
+
 	LazyColumn(
 		modifier = Modifier
 			.fillMaxWidth()
@@ -244,6 +257,86 @@ fun CardDetails(
 				}
 			}
 		}
+		item{
+			Button(
+				modifier = Modifier
+					.fillMaxWidth()
+					.padding(
+						horizontal = 90.dp,
+						vertical = 8.dp
+					),
+				onClick = {
+					when (data) {
+						is OutfitItemData -> {
+							navController.navigate(Routes.EDIT_OUTFIT)
+						}
+						is ClosetItemData -> {
+							navController.navigate(Routes.EDIT_ITEM)
+						}
+					}
+				}
+			) {
+				Text(
+					text = stringResource(R.string.edit_prompt),
+					modifier = Modifier
+						.fillMaxWidth()
+						.padding(
+							horizontal = 12.dp,
+							vertical = 8.dp
+						),
+					style = MaterialTheme.typography.bodyMedium,
+					color = MaterialTheme.colorScheme.onPrimary,
+					textAlign = TextAlign.Center
+				)
+			}
+
+			Button(
+				modifier = Modifier
+					.fillMaxWidth()
+					.padding(
+						horizontal = 90.dp,
+						vertical = 8.dp
+					),
+				onClick = { showDialog = true }
+			) {
+				Text(
+					text = stringResource(R.string.remove_prompt),
+					modifier = Modifier
+						.fillMaxWidth()
+						.padding(
+							horizontal = 12.dp,
+							vertical = 8.dp
+						),
+					style = MaterialTheme.typography.bodyMedium,
+					color = MaterialTheme.colorScheme.onPrimary,
+					textAlign = TextAlign.Center
+				)
+			}
+		}
+	}
+
+	if (showDialog){
+		val text = when (data) {
+			is OutfitItemData -> {
+				stringResource(R.string.remove_prompt) + " " +
+						stringResource(R.string.outfit_text)
+			}
+			is ClosetItemData -> {
+				stringResource(R.string.remove_prompt) + " " +
+						stringResource(R.string.item_text)
+			}
+			else -> { ""}
+		}
+		ConfirmDialog(
+			title = text,
+			message = stringResource(R.string.remove_warning),
+			onConfirm = {
+				showDialog = false
+			},
+			onCancel = {
+				showDialog = false
+			}
+		)
 	}
 }
 

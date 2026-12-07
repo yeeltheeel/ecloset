@@ -74,8 +74,11 @@
     <string name="theme_color_title">Color</string>
 	<string name="theme_lumi_title">Mode</string>
     <string name="get_suggestions_prompt">Get suggestions</string>
-    <string name="item_title_text">Title</string>
+    <string name="item_title_text">Description</string>
 	<string name="item_color_text">Color</string>
 	<string name="item_season_text">Season</string>
 	<string name="item_material_text">Material</string>
+    <string name="load_more_prompt">More</string>
+	<string name="decline_prompt">Cancel</string>
+	<string name="remove_warning">Are you sure? This action cannot be undone</string>
 </resources>

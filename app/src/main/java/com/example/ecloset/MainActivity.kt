@@ -7,20 +7,17 @@
 			connect backend in full:
 				dto, tokens, enums, api
 				call weather from backend
-			theme viewmodel
-			weather viewmodel
+			implement theme and weather viewmodel
+			crop image to square on upload (maybe)
 		widgets:
-			outfit collage:
-				 implement dran and drop
 			location select
-			filters block and popup
-			item/oufit details clean up and add actions
+			filters block and popup on closet/outfits
+			item/oufit details clean up
 			outfit preview card grays out if item not available
 				(check field from db)
 		general:
 			closet:
 				image cache for outfit/item preview
-				add load more button to grid
 				filters for outfits/clothing (with some presets:
 					category for items, year/occasion for outfits)
 			login & otp
@@ -29,6 +26,8 @@
 	medium:
 		add localizations for all hardcoded strings
 		prettify weather widget with lottie
+		separate custom buttons
+		separate image with placeholder
 	misc:
 		last added items, relevant outfits
 		add admin/support functions

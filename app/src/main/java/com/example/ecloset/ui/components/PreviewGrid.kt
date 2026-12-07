@@ -15,6 +15,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircleOutline
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -25,11 +26,15 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.example.ecloset.R
 import com.example.ecloset.user.data.Presets.ColorSelect
 import com.example.ecloset.user.local.CategoryItem
 import com.example.ecloset.user.local.PreviewCardData
+
+private const val LOAD_LIMIT = 15
 
 @Composable
 fun GridLayout(
@@ -52,6 +57,33 @@ fun GridLayout(
 				PreviewGridCard(
 					data = card
 				)
+			}
+			// itemList.notShown >= 0 show button
+			item{
+				Button(
+					modifier = Modifier
+						.fillMaxWidth()
+						.padding(
+							horizontal = 90.dp,
+							vertical = 8.dp
+						),
+					onClick = {
+						// loads LOAD_LIMIT or less
+					}
+				) {
+					Text(
+						text = stringResource(R.string.load_more_prompt),
+						modifier = Modifier
+							.fillMaxWidth()
+							.padding(
+								horizontal = 12.dp,
+								vertical = 8.dp
+							),
+						style = MaterialTheme.typography.bodyMedium,
+						color = MaterialTheme.colorScheme.onPrimary,
+						textAlign = TextAlign.Center
+					)
+				}
 			}
 		} else {
 			item{
