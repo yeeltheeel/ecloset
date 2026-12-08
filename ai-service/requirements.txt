@@ -10,5 +10,6 @@ scikit-learn==1.6.0
 
 transformers==4.47.1
 
-# YOLOE-26-Seg
-ultralytics>=8.4.0,<9.0.0
+# Segmentation (U2Net via rembg)
+rembg[cpu]==2.0.59
+onnxruntime==1.19.2
