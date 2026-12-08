@@ -8,7 +8,7 @@ from fastapi import FastAPI, File, UploadFile, HTTPException
 from PIL import Image, ImageOps
 from starlette.concurrency import run_in_threadpool
 
-from yolo_segmenter import YoloSegmenter
+from u2net_segmenter import U2NetSegmenter
 from category_classifier import CategoryClassifier
 from color_extractor import ColorExtractor
 
@@ -18,17 +18,16 @@ logger = logging.getLogger(__name__)
 
 
 # Глобальные экземпляры моделей.
-segmenter: YoloSegmenter | None = None
+segmenter: U2NetSegmenter | None = None
 classifier: CategoryClassifier | None = None
 color_extractor: ColorExtractor | None = None
-
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     global segmenter, classifier, color_extractor
 
-    logger.info("Loading YOLOE-26-Seg...")
-    segmenter = YoloSegmenter()
+    logger.info("Loading U2Net segmenter...")
+    segmenter = U2NetSegmenter()  # или U2NetSegmenter("isnet-general-use")
 
     logger.info("Loading Fashion-CLIP...")
     classifier = CategoryClassifier()
@@ -37,9 +36,8 @@ async def lifespan(app: FastAPI):
     color_extractor = ColorExtractor()
 
     logger.info("AI service ready.")
-
     yield
-
+    logger.info("AI service shutting down.")
     logger.info("AI service shutting down.")
 
 
@@ -70,7 +68,7 @@ def process_image(pil_image: Image.Image) -> dict:
     if segmenter is None or classifier is None or color_extractor is None:
         raise RuntimeError("AI models are not initialized")
 
-    # 1. YOLOE — сегментация одежды.
+    # 1. сегментация одежды.
     segmented = segmenter.segment(pil_image)
 
     # 2. Сохраняем обработанное изображение в PNG.

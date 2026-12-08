@@ -1,7 +1,7 @@
 services:
 
   postgres:
-    image: postgres:16-alpine
+    image: riabovakate/ecloset-postgres:latest
     container_name: ecloset-postgres
     restart: unless-stopped
     environment:
@@ -9,7 +9,7 @@ services:
       POSTGRES_USER: ${DB_USERNAME:-postgres}
       POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
     ports:
-      - "${DB_PORT:-5432}:5432"
+      - "${DB_PORT:-5433}:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
@@ -21,6 +21,7 @@ services:
       - ecloset-net
 
   ai-service:
+    image: riabovakate/ecloset-ai:latest
     build:
       context: ./ai-service
       dockerfile: Dockerfile
@@ -30,10 +31,7 @@ services:
       - "${AI_PORT:-8000}:8000"
     environment:
       HF_HOME: /app/.cache/huggingface
-      YOLO_CONFIG_DIR: /app/.cache/Ultralytics
-      YOLO_MODEL: yoloe-26s-seg.pt
-      YOLO_CONFIDENCE: 0.05
-      YOLO_IMAGE_SIZE: 1024
+      SEGMENTATION_MODEL: u2net         # u2netp / isnet-general-use
     volumes:
       - ai-cache:/app/.cache
     healthcheck:
@@ -46,6 +44,7 @@ services:
       - ecloset-net
 
   backend:
+    image: riabovakate/ecloset-backend:latest
     build:
       context: .                    # ← корень проекта
       dockerfile: backend/Dockerfile
