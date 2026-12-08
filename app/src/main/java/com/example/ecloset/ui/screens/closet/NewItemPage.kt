@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -37,6 +39,7 @@ import androidx.navigation.NavHostController
 import coil3.compose.AsyncImage
 import com.example.ecloset.R
 import com.example.ecloset.ui.components.EditableLabel
+import com.example.ecloset.ui.components.LabelText
 import com.example.ecloset.ui.components.PageHeader
 import com.example.ecloset.user.local.viewmodels.NewItemViewmodel
 
@@ -91,6 +94,19 @@ fun NewItemPage(
 						colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.tertiary),
 						modifier = Modifier
 							.width(150.dp)
+					)
+				}
+
+				Box(
+					modifier = Modifier
+						.fillMaxWidth()
+						.padding(16.dp)
+				) {
+					LabelText(
+						text = "For accurate results take a photo of an item hanging or spread out on a flat surface",
+						icon = Icons.Default.Info,
+						color = MaterialTheme.colorScheme.tertiary,
+						textColor = MaterialTheme.colorScheme.tertiary
 					)
 				}
 

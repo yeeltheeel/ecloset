@@ -55,6 +55,7 @@ fun LabelText(
 				.size(16.dp),
 			tint = color
 		)
+		Spacer(modifier = Modifier.padding(horizontal = 4.dp))
 		Text(
 			text = text,
 			style = style,

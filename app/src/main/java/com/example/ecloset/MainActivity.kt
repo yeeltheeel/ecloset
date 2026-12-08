@@ -17,7 +17,6 @@
 			outfit preview card grays out if item not available
 				(check field from db)
 		general:
-			most pages top margin (must look like main)
 			closet:
 				image cache for outfit/item preview
 				filters for outfits/clothing (with some presets:
