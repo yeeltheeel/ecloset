@@ -14,6 +14,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavHostController
 import com.example.ecloset.R
 import com.example.ecloset.ui.components.DonutChart
 import com.example.ecloset.ui.components.PreviewSingleRow
@@ -23,13 +24,15 @@ import com.example.ecloset.user.local.viewmodels.AnalyticsViewmodel
 @Composable
 fun AnalyticsPage(
 	modifier: Modifier = Modifier,
+	navController: NavHostController,
 	analyticsViewmodel: AnalyticsViewmodel = hiltViewModel()
 ){
 	val clothesList by analyticsViewmodel.clothesList.collectAsStateWithLifecycle()
 	val previewUnusedClothes by analyticsViewmodel.unusedClothes.collectAsStateWithLifecycle()
 
 	LazyColumn(
-		modifier
+		modifier = Modifier
+			.padding(vertical = 16.dp)
 			.fillMaxWidth(),
 		contentPadding = PaddingValues(top = 0.dp)
 	) {
@@ -77,7 +80,8 @@ fun AnalyticsPage(
 					)
 			)
 			PreviewSingleRow(
-				cards =  previewUnusedClothes.items
+				cards = previewUnusedClothes.items,
+				navController = navController,
 			)
 		}
 		item{

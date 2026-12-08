@@ -81,4 +81,6 @@
     <string name="load_more_prompt">More</string>
 	<string name="decline_prompt">Cancel</string>
 	<string name="remove_warning">Are you sure? This action cannot be undone</string>
+    <string name="item_occasion_text">Occasion</string>
+	<string name="item_category_text">Category</string>
 </resources>

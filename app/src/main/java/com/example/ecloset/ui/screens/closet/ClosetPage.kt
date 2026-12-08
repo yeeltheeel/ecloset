@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.SnackbarHostState
@@ -70,7 +72,7 @@ fun ClosetPage(
 			}
 			else -> {
 				LazyColumn(
-					modifier
+					modifier = Modifier
 						.fillMaxWidth(),
 					contentPadding = PaddingValues(top = 0.dp)
 				) {
@@ -85,7 +87,8 @@ fun ClosetPage(
 							categoryList = clothesCategories
 						)
 						GridLayout(
-							itemList = state.items // clothesList
+							itemList = state.items, // clothesList
+							navController = navController
 						)
 					}
 				}

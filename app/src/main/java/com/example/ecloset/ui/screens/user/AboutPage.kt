@@ -50,7 +50,7 @@ fun AboutPage(
 			.fillMaxSize()
 	) {
 		LazyColumn(
-			modifier = modifier
+			modifier = Modifier
 				.fillMaxWidth(),
 			contentPadding = PaddingValues(top = 0.dp)
 		) {

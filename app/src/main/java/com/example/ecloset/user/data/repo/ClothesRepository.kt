@@ -40,28 +40,37 @@ class ClothesRepository(
 
 	fun getAllClothes(): Flow<List<ClosetItemData>> = cachedItemsFlow.asStateFlow()
 
+	fun getItem(itemId: Int) {
+		// fetch by id
+	}
+
 	fun getUnused(userId: Int, limit: Int): Flow<List<ClosetItemData>> {
 		val unused = flowOf(emptyList<ClosetItemData>())
 		return unused
 	}
 
 	fun addItem(item: ClosetItemData): Result<Unit> {
-		// TODO: Replace with remote.addItem() when endpoint is ready
+		// todo: replace with remote.addItem() when endpoint is ready
 		cachedItems = cachedItems + item
 		return Result.success(Unit)
 	}
 
 	fun updateItem(id: Int, data: ClosetItemData): Result<Unit> {
-		// TODO: Replace with remote.updateItem() when endpoint is ready
+		// todo: replace with remote.updateItem() when endpoint is ready
 		val index = cachedItems.indexOfFirst { it.id == id }
-		if (index == -1) return Result.failure(Exception("Item not found"))
+		if (index == -1)
+			// handle add item (??)
+			return Result.failure(Exception("item not found"))
 
-		cachedItems = cachedItems.toMutableList().apply { this[index] = data }
+		cachedItems = cachedItems.toMutableList().apply {
+			this[index] = data
+		}
 		return Result.success(Unit)
 	}
 
+
 	fun removeItem(id: Int): Result<Unit> {
-		// TODO: Replace with remote.removeItem() when endpoint is ready
+		// todo: replace with remote.removeItem() when endpoint is ready
 		cachedItems = cachedItems.filterNot { it.id == id }
 		return Result.success(Unit)
 	}

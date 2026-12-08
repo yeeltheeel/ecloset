@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -148,7 +149,8 @@ fun PreviewGridCard(
 			content = {
 				CardDetails(
 					data = data,
-					navController = navController
+					navController = navController,
+					onDismiss = { showDetails = false }
 				)
 			}
 		)
@@ -159,7 +161,8 @@ fun PreviewGridCard(
 @Composable
 fun CardDetails(
 	data: PreviewCardData,
-	navController: NavHostController
+	navController: NavHostController,
+	onDismiss: () -> Unit = {}
 ){
 	var showDialog by remember { mutableStateOf(false) }
 
@@ -183,81 +186,98 @@ fun CardDetails(
 			AsyncImage(
 				model = previewModel,
 				contentDescription = "preview image",
-				contentScale = ContentScale.Fit,
+				contentScale = ContentScale.FillWidth,
 				modifier = Modifier
 					.fillMaxWidth()
-					//.aspectRatio(1f)
-					//.height(130.dp)
-					.padding(16.dp)
+					.padding(8.dp)
 			)
 		}
 		item{
-			Text(
-				text = data.title,
-				style = MaterialTheme.typography.titleLarge
-			)
-		}
-		item {
-			val type: String? = when (data) {
-				is OutfitItemData -> {
-					stringResource(R.string.outfit_text)
-				}
+//			val type: String? = when (data) {
+//				is OutfitItemData -> {
+//					stringResource(R.string.outfit_text)
+//				}
+//				is ClosetItemData -> {
+//					stringResource(R.string.item_text)
+//				}
+//				else -> {
+//					""
+//				}
+//			}
 
-				is ClosetItemData -> {
-					stringResource(R.string.item_text)
-				}
-
-				else -> {
-					""
-				}
-			}
-			Text(
-				text = type + ", " + data.dateAdded.toString(),
-				style = MaterialTheme.typography.bodyMedium
+			GroupTitle(
+				title = data.title,
+				caption = data.dateAdded.toString(),
+				showCaption = true,
+				showDivider = false
 			)
+
+			Spacer(modifier = Modifier.padding(vertical = 12.dp))
 		}
 		item{
 			// find color by id
 			when (data) {
 				is OutfitItemData -> {
-					Text(
-						text = data.season,
-						style = MaterialTheme.typography.bodyMedium
+					PreviewLabel(
+						title = stringResource(R.string.item_season_text),
+						value = data.season
 					)
-					Text(
-						text = data.occasion,
-						style = MaterialTheme.typography.bodyMedium
+
+					PreviewLabel(
+						title = stringResource(R.string.item_occasion_text),
+						value = data.occasion
 					)
-					LabelText(
-						text = colorList[data.color - 1].name,
-						color = colorList[data.color - 1].value
+
+					PreviewComposeLabel(
+						title = stringResource(R.string.item_occasion_text),
+						value = {
+							LabelText(
+								text = colorList[data.color - 1].name,
+								color = colorList[data.color - 1].value,
+								textColor = MaterialTheme.colorScheme.tertiary
+							)
+						}
 					)
 				}
 				is ClosetItemData -> {
-					Text(
-						text = data.season,
-						style = MaterialTheme.typography.bodyMedium
+					PreviewLabel(
+						title = stringResource(R.string.item_season_text),
+						value = data.season
 					)
-					Text(
-						text = stringResource(clothesCategories[data.category].titleId),
-						style = MaterialTheme.typography.bodyMedium
+
+					PreviewLabel(
+						title = stringResource(R.string.item_category_text),
+						value = stringResource(
+							clothesCategories[data.category].titleId
+						)
 					)
-					Text(
-						text = data.occasion,
-						style = MaterialTheme.typography.bodyMedium
+
+					PreviewLabel(
+						title = stringResource(R.string.item_occasion_text),
+						value = data.occasion
 					)
-					LabelText(
-						text = colorList[data.color - 1].name,
-						color = colorList[data.color - 1].value
+
+					PreviewComposeLabel(
+						title = stringResource(R.string.item_occasion_text),
+						value = {
+							LabelText(
+								text = colorList[data.color - 1].name,
+								color = colorList[data.color - 1].value,
+								textColor = MaterialTheme.colorScheme.tertiary
+							)
+						}
 					)
-					Text(
-						text = data.material,
-						style = MaterialTheme.typography.bodyMedium
+
+					PreviewLabel(
+						title = stringResource(R.string.item_material_text),
+						value = data.material
 					)
 				}
 			}
 		}
 		item{
+			Spacer(modifier = Modifier.padding(vertical = 8.dp))
+
 			Button(
 				modifier = Modifier
 					.fillMaxWidth()
@@ -325,16 +345,20 @@ fun CardDetails(
 				stringResource(R.string.remove_prompt) + " " +
 						stringResource(R.string.item_text)
 			}
-			else -> { ""}
+			else -> {
+				""
+			}
 		}
 		ConfirmDialog(
 			title = text,
 			message = stringResource(R.string.remove_warning),
 			onConfirm = {
 				showDialog = false
+				onDismiss()
 			},
 			onCancel = {
 				showDialog = false
+				onDismiss()
 			}
 		)
 	}

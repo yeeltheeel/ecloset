@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
 import com.example.ecloset.R
 import com.example.ecloset.user.data.Presets.ColorSelect
 import com.example.ecloset.user.local.CategoryItem
@@ -38,7 +39,8 @@ private const val LOAD_LIMIT = 15
 
 @Composable
 fun GridLayout(
-	itemList: List<PreviewCardData>
+	itemList: List<PreviewCardData>,
+	navController: NavHostController,
 ){
 	LazyVerticalGrid(
 		columns = GridCells.Adaptive(minSize = 100.dp),
@@ -55,7 +57,8 @@ fun GridLayout(
 				key = { card -> card.id }
 			) { card ->
 				PreviewGridCard(
-					data = card
+					data = card,
+					navController = navController
 				)
 			}
 			// itemList.notShown >= 0 show button

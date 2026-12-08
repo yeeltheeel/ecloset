@@ -2,6 +2,7 @@ package com.example.ecloset.ui.components
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -40,6 +41,7 @@ fun LabelText(
 	text: String,
 	icon: ImageVector = Icons.Default.Circle,
 	color: Color = MaterialTheme.colorScheme.primary,
+	textColor: Color = MaterialTheme.colorScheme.onBackground,
 	style: TextStyle =  MaterialTheme.typography.bodyMedium
 ){
 	Row(
@@ -55,7 +57,8 @@ fun LabelText(
 		)
 		Text(
 			text = text,
-			style = style
+			style = style,
+			color = textColor
 		)
 	}
 }
@@ -64,7 +67,8 @@ fun LabelText(
 fun GroupTitle(
 	title: String,
 	caption: String = "",
-	showCaption: Boolean = false
+	showCaption: Boolean = false,
+	showDivider: Boolean = true
 ){
 	Spacer(modifier = Modifier.padding(vertical = 8.dp))
 	Text(
@@ -77,14 +81,18 @@ fun GroupTitle(
 			),
 		style = MaterialTheme.typography.titleLarge
 	)
-	HorizontalDivider(
-		modifier = Modifier
-			.padding(horizontal = 16.dp)
-			.padding(bottom = 8.dp)
-			.fillMaxWidth(),
-		thickness = 1.dp,
-		color = MaterialTheme.colorScheme.secondary
-	)
+
+	if (showDivider) {
+		HorizontalDivider(
+			modifier = Modifier
+				.padding(horizontal = 16.dp)
+				.padding(bottom = 8.dp)
+				.fillMaxWidth(),
+			thickness = 1.dp,
+			color = MaterialTheme.colorScheme.secondary
+		)
+	}
+
 	if (showCaption){
 		Text(
 			text = caption,
@@ -117,6 +125,7 @@ fun GroupSubTitle(
 		style = MaterialTheme.typography.titleMedium,
 		color = MaterialTheme.colorScheme.secondary
 	)
+
 	if (showCaption){
 		Text(
 			text = caption,
@@ -137,6 +146,7 @@ fun EditableLabel(
 	title: String,
 	value: String,
 	style: TextStyle = MaterialTheme.typography.titleLarge,
+	showDivider: Boolean = true,
 	onClick: (String) -> Unit
 ){
 	var newValue = value
@@ -150,19 +160,22 @@ fun EditableLabel(
 				horizontal = 16.dp,
 				vertical = 8.dp
 			)
-			.clickable{
+			.clickable {
 				expanded = !expanded
 			},
 		style = style
 	)
-	HorizontalDivider(
-		modifier = Modifier
-			.padding(horizontal = 16.dp)
-			.padding(bottom = 8.dp)
-			.fillMaxWidth(),
-		thickness = 1.dp,
-		color = MaterialTheme.colorScheme.secondary
-	)
+
+	if (showDivider) {
+		HorizontalDivider(
+			modifier = Modifier
+				.padding(horizontal = 16.dp)
+				.padding(bottom = 8.dp)
+				.fillMaxWidth(),
+			thickness = 1.dp,
+			color = MaterialTheme.colorScheme.secondary
+		)
+	}
 
 	if (!expanded) {
 		Text(
@@ -215,6 +228,90 @@ fun EditableLabel(
 				textAlign = TextAlign.Center
 			)
 		}
+	}
+
+	Spacer(modifier = Modifier.padding(vertical = 8.dp))
+}
+
+@Composable
+fun PreviewLabel(
+	title: String,
+	value: String,
+	style: TextStyle = MaterialTheme.typography.titleMedium,
+	showDivider: Boolean = true
+){
+	Text(
+		text = title,
+		modifier = Modifier
+			.fillMaxWidth()
+			.padding(
+				horizontal = 16.dp,
+				vertical = 8.dp
+			),
+		style = style
+	)
+
+	if (showDivider) {
+		HorizontalDivider(
+			modifier = Modifier
+				.padding(horizontal = 16.dp)
+				.padding(bottom = 8.dp)
+				.fillMaxWidth(),
+			thickness = 1.dp,
+			color = MaterialTheme.colorScheme.secondary
+		)
+	}
+
+	Text(
+		text = value,
+		modifier = Modifier
+			.fillMaxWidth()
+			.padding(
+				horizontal = 16.dp,
+				vertical = 0.dp
+			),
+		style = MaterialTheme.typography.bodyMedium,
+		color = MaterialTheme.colorScheme.tertiary
+	)
+
+	Spacer(modifier = Modifier.padding(vertical = 8.dp))
+}
+
+@Composable
+fun PreviewComposeLabel(
+	title: String,
+	value: @Composable () -> Unit,
+	style: TextStyle = MaterialTheme.typography.titleMedium,
+	showDivider: Boolean = true
+){
+	Text(
+		text = title,
+		modifier = Modifier
+			.fillMaxWidth()
+			.padding(
+				horizontal = 16.dp,
+				vertical = 8.dp
+			),
+		style = style
+	)
+
+	if (showDivider) {
+		HorizontalDivider(
+			modifier = Modifier
+				.padding(horizontal = 16.dp)
+				.padding(bottom = 8.dp)
+				.fillMaxWidth(),
+			thickness = 1.dp,
+			color = MaterialTheme.colorScheme.secondary
+		)
+	}
+
+	Box(
+		modifier = Modifier
+			.fillMaxWidth()
+			.padding(horizontal = 16.dp)
+	) {
+		value()
 	}
 
 	Spacer(modifier = Modifier.padding(vertical = 8.dp))

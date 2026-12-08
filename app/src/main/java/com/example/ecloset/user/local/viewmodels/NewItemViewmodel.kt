@@ -26,7 +26,7 @@ class NewItemViewmodel @Inject constructor(
 ): ViewModel() {
 	private val currentUserId = sessionManager.currentUserId() ?: error("NewItemViewModel requires an authenticated session")
 
-	val clothesList: StateFlow<PreviewListState<ClosetItemData>> = clothesRepo.getAllClothes().toPreviewState()
+	// val clothesList: StateFlow<PreviewListState<ClosetItemData>> = clothesRepo.getAllClothes().toPreviewState()
 	private val _newItem = MutableStateFlow<ClosetItemData>(ClosetItemData(
 		id = -1,
 		title = "",
@@ -39,12 +39,20 @@ class NewItemViewmodel @Inject constructor(
 	))
 	val newItem: StateFlow<ClosetItemData> = _newItem.asStateFlow()
 
+	fun loadExistingItem(itemId: Int){
+		val item = clothesRepo.getItem(itemId)
+		// replace newItem data with item
+	}
+
 	fun addNewItem(item: ClosetItemData){
 		clothesRepo.addItem(item)
 	}
 
 	fun updateNewItem(newItemData: ClosetItemData){
-		//
+		clothesRepo.updateItem(
+			id = newItemData.id,
+			data = newItemData
+		)
 	}
 
 	private fun <T> Flow<List<T>>.toPreviewState(): StateFlow<PreviewListState<T>> = map {

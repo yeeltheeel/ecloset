@@ -52,7 +52,8 @@ fun PreviewCarousel(
 				key = { card -> card.id }
 			) { card ->
 				PreviewGridCard(
-					data = card
+					data = card,
+					navController = navController
 				)
 			}
 		} else {
@@ -65,7 +66,8 @@ fun PreviewCarousel(
 
 @Composable
 fun PreviewSingleRow(
-	cards: List<PreviewCardData>
+	cards: List<PreviewCardData>,
+	navController: NavHostController,
 ){
 	LazyRow(
 		modifier = Modifier
@@ -82,7 +84,8 @@ fun PreviewSingleRow(
 				key = { card -> card.id }
 			) { card ->
 				PreviewGridCard(
-					data = card
+					data = card,
+					navController = navController
 				)
 			}
 		} else {

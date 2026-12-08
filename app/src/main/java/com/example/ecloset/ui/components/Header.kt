@@ -131,9 +131,10 @@ fun PageHeader(
 		text = "< " + stringResource(R.string.back_prompt),
 		modifier = Modifier
 			.fillMaxWidth()
+			.padding(horizontal = 16.dp)
 			.padding(
-				horizontal = 16.dp,
-				vertical = 8.dp
+				top = 16.dp,
+				bottom = 4.dp
 			)
 			.clickable{
 				navController.navigate(backAddress)

@@ -11,11 +11,13 @@
 			crop image to square on upload (maybe)
 		widgets:
 			location select
-			filters block and popup on closet/outfits
-			item/oufit details clean up
+			collage remove added item + singleton
+			filters block on closet
+			filters popup on outfits
 			outfit preview card grays out if item not available
 				(check field from db)
 		general:
+			most pages top margin (must look like main)
 			closet:
 				image cache for outfit/item preview
 				filters for outfits/clothing (with some presets:
@@ -98,7 +100,7 @@ fun EclosetApp() {
 	when (val state = connectionState) {
 		ConnectionState.Loading -> EclosetScreen(
 			connectionViewModel = connectionViewModel
-		) // mb will be splash
+		) // ads go here
 		ConnectionState.Offline -> NoConnectionPage(
 			modifier = Modifier
 				.fillMaxSize()

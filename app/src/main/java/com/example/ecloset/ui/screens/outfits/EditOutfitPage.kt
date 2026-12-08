@@ -26,7 +26,7 @@ fun EditOutfitPage(
 		modifier = modifier.fillMaxSize()
 	) {
 		LazyColumn(
-			modifier
+			modifier = Modifier
 				.fillMaxWidth(),
 			contentPadding = PaddingValues(top = 0.dp),
 			horizontalAlignment = Alignment.CenterHorizontally

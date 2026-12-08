@@ -11,6 +11,7 @@ import com.example.ecloset.R
 import com.example.ecloset.ui.components.WeatherWidget
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.unit.dp
@@ -35,13 +36,15 @@ fun MainPage(
 	val previewOutfitsState by homeViewmodel.previewOutfits.collectAsStateWithLifecycle()
 
 	LazyColumn(
-		modifier = modifier
-			.fillMaxWidth(),
+		modifier = Modifier
+			.padding(top = 66.dp)
+			.fillMaxSize(),
 		contentPadding = PaddingValues(top = 0.dp)
 	) {
 		item {
 			WeatherWidget(
-				modifier = modifier,
+				modifier = Modifier
+					.fillMaxWidth(),
 				location = location?.location ?: "",
 				latitude = location?.latitude ?: .0,
 				longitude =location?.longitude ?: .0

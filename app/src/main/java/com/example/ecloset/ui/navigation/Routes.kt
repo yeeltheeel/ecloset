@@ -71,7 +71,8 @@ fun NavActionHost(
 		}
 		composable(Routes.ANALYTICS) {
 			AnalyticsPage(
-				modifier = modifier
+				modifier = modifier,
+				navController = navController
 			)
 		}
 		composable(Routes.ADD_ITEM) {
