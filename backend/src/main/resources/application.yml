@@ -46,6 +46,8 @@ app:
     connect-timeout-sec: 15
     read-timeout-sec: 30
     default-format: j2
+    cache-radius-km: 2       # Радиус поиска кэша в километрах
+    cache-ttl-minutes: 15    # Время жизни кэша в минутах
 
   ai:
     base-url: ${AI_BASE_URL:http://localhost:8000}

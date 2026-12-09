@@ -13,4 +13,8 @@ public class WeatherProperties {
     private int connectTimeoutSec = 15;
     private int readTimeoutSec = 30;
     private String defaultFormat = "j2";
+
+    // настройки для кэширования
+    private int cacheRadiusKm = 2;
+    private int cacheTtlMinutes = 15;
 }
