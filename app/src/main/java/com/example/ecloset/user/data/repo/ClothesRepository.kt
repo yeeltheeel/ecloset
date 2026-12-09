@@ -5,73 +5,87 @@ import com.example.ecloset.user.data.ConnectionModeManager
 import com.example.ecloset.user.local.ClosetItemData
 import com.example.ecloset.user.local.datasource.LocalDataSource
 import com.example.ecloset.user.remote.datasource.ClothesRemoteDataSource
+import com.example.ecloset.user.remote.dto.ClosetItemDto
+import com.example.ecloset.user.remote.dto.ItemAnalysisResponse
+import com.example.ecloset.user.remote.dto.ItemCreateRequest
+import com.example.ecloset.user.remote.dto.ItemUpdateRequest
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlin.collections.emptyList
 
-class ClothesRepository(
+@Singleton
+class ClothesRepository @Inject constructor(
 	private val remote: ClothesRemoteDataSource,
 	private val local: LocalDataSource,
 	private val modeManager: ConnectionModeManager
 ) {
-	private var cachedItems: List<ClosetItemData> = local.getClothes()
-	private val cachedItemsFlow = MutableStateFlow<List<ClosetItemData>>(cachedItems)
-	private val unusedItemsFlow = MutableStateFlow<List<ClosetItemData>>(cachedItems)
+	private val isLocal get() = modeManager.isLocal()
 
-	suspend fun getClothes(userId: Int): List<ClosetItemData> {
-		val result = when (modeManager.current()) {
-			ConnectionMode.FORCE_MOCK -> local.getClothes()
-			ConnectionMode.FORCE_REMOTE -> remote.getClothes(userId).getOrThrow()
-			ConnectionMode.AUTO -> remote.getClothes(userId).getOrNull() ?: local.getClothes()
-		}
-		cachedItems = result
-		return result
+	// crud
+	suspend fun getAllItems(): Result<List<ClosetItemDto>> {
+		val itemsDto =  if (isLocal)
+			local.getAllItems()
+		else
+			remote.getAllItems()
+		return itemsDto
 	}
 
-	fun getPreview(userId: Int, limit: Int): Flow<List<ClosetItemData>> {
-		val preview = cachedItemsFlow.map { items ->
-			items.take(limit)
-		}
-		return preview
+	suspend fun getItem(id: Int): Result<ClosetItemData> {
+		return if (isLocal) local.getItem(id) else remote.getItem(id)
 	}
 
-	fun getAllClothes(): Flow<List<ClosetItemData>> = cachedItemsFlow.asStateFlow()
-
-	fun getItem(itemId: Int) {
-		// fetch by id
+	suspend fun createItem(request: ItemCreateRequest): Result<ClosetItemData> {
+		return if (isLocal) local.createItem(request) else remote.createItem(request)
 	}
 
-	fun getUnused(userId: Int, limit: Int): Flow<List<ClosetItemData>> {
-		val unused = flowOf(emptyList<ClosetItemData>())
-		return unused
+	suspend fun updateItem(id: Int, request: ItemUpdateRequest): Result<ClosetItemData> {
+		return if (isLocal) local.updateItem(id, request) else remote.updateItem(id, request)
 	}
 
-	fun addItem(item: ClosetItemData): Result<Unit> {
-		// todo: replace with remote.addItem() when endpoint is ready
-		cachedItems = cachedItems + item
-		return Result.success(Unit)
+	suspend fun deleteItem(id: Int): Result<Unit> {
+		return if (isLocal) local.deleteItem(id) else remote.deleteItem(id)
 	}
 
-	fun updateItem(id: Int, data: ClosetItemData): Result<Unit> {
-		// todo: replace with remote.updateItem() when endpoint is ready
-		val index = cachedItems.indexOfFirst { it.id == id }
-		if (index == -1)
-			// handle add item (??)
-			return Result.failure(Exception("item not found"))
-
-		cachedItems = cachedItems.toMutableList().apply {
-			this[index] = data
-		}
-		return Result.success(Unit)
+	suspend fun wearItem(id: Int): Result<ClosetItemData> {
+		return if (isLocal) local.wearItem(id) else remote.wearItem(id)
 	}
 
+	// ai
+	suspend fun analyzePhoto(imageBytes: ByteArray): Result<ItemAnalysisResponse> {
+		return if (isLocal) local.analyzePhoto(imageBytes) else remote.analyzePhoto(imageBytes)
+	}
 
-	fun removeItem(id: Int): Result<Unit> {
-		// todo: replace with remote.removeItem() when endpoint is ready
-		cachedItems = cachedItems.filterNot { it.id == id }
-		return Result.success(Unit)
+	// filters
+	suspend fun getItemsByWeather(): Result<List<ClosetItemData>> {
+		return if (isLocal) local.getItemsByWeather() else remote.getItemsByWeather()
+	}
+
+	suspend fun getItemsByTimesWorn(count: Int): Result<List<ClosetItemData>> {
+		return if (isLocal) local.getItemsByTimesWorn(count) else remote.getItemsByTimesWorn(count)
+	}
+
+	suspend fun getItemsByTemperature(temp: Int): Result<List<ClosetItemData>> {
+		return if (isLocal) local.getItemsByTemperature(temp) else remote.getItemsByTemperature(temp)
+	}
+
+	suspend fun getItemsByOccasion(occasion: String): Result<List<ClosetItemData>> {
+		return if (isLocal) local.getItemsByOccasion(occasion) else remote.getItemsByOccasion(occasion)
+	}
+
+	suspend fun getItemsByMaterial(material: String): Result<List<ClosetItemData>> {
+		return if (isLocal) local.getItemsByMaterial(material) else remote.getItemsByMaterial(material)
+	}
+
+	suspend fun getItemsByColor(color: String): Result<List<ClosetItemData>> {
+		return if (isLocal) local.getItemsByColor(color) else remote.getItemsByColor(color)
+	}
+
+	suspend fun getItemsByCategory(category: String): Result<List<ClosetItemData>> {
+		return if (isLocal) local.getItemsByCategory(category) else remote.getItemsByCategory(category)
 	}
 }

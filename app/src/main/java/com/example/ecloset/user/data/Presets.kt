@@ -10,12 +10,12 @@ object Presets {
 	val selectOptions = listOf("Static", "Dynamic")
 	val luminanceOptions = listOf("Light", "Dark", "System")
 
-	enum class selectOptionsEnum {
+	enum class SelectOptionsEnum {
 		STATIC,
 		DYNAMIC
 	}
 
-	enum class luminanceOptionsEnum {
+	enum class LuminanceOptionsEnum {
 		LIGHT,
 		DARK,
 		SYSTEM
@@ -35,17 +35,24 @@ object Presets {
 
 	val locations = emptyList<LocationInfo>() // fetch remote, for weather
 
-	enum class categoriesEnum {
+	val DEFAULT_LOCATION = LocationInfo(
+		location = "",
+		latitude = 0.0,
+		longitude = 0.0
+	)
+
+	enum class CategoriesEnum {
 		NONE,
-		TOP,
-		BOTTOM,
+		TOPS,
+		BOTTOMS,
+		ONEPIECES,
 		SHOES,
 		CARDIGANS,
 		COATS,
 		ACCESSORIES
 	}
 
-	enum class colorsEnum {
+	enum class ColorsEnum {
 		GREEN,
 		BROWN,
 		PURPLE,
@@ -59,47 +66,51 @@ object Presets {
 	}
 
 	data class ColorSelect(
-		val id: Int,
-		val name: String, // will become int when localized (r string)
+		val id: ColorsEnum,
+		val name: String, // will become int when localized
 		val value: Color
 	)
 
 	val colorList = listOf(
-		ColorSelect(1, "Green", Color(0xFF107E19)),
-		ColorSelect(2, "Brown", Color(0xFF443129)),
-		ColorSelect(3, "Purple", Color(0xFF8E49FF)),
-		ColorSelect(4, "Pink", Color(0xFFFF72FC)),
-		ColorSelect(5, "Red", Color(0xFF6E0017)),
-		ColorSelect(6, "Yellow", Color(0xFFE0AB00)),
-		ColorSelect(7, "Blue", Color(0xFF184DA1)),
-		ColorSelect(8, "White", Color(0xFFFFFFFF)),
-		ColorSelect(9, "Black", Color(0xFF000000)),
-		ColorSelect(10, "Gray", Color(0xFF6B6B6B))
+		ColorSelect(ColorsEnum.GREEN, "Green", Color(0xFF107E19)),
+		ColorSelect(ColorsEnum.BROWN, "Brown", Color(0xFF443129)),
+		ColorSelect(ColorsEnum.PURPLE, "Purple", Color(0xFF8E49FF)),
+		ColorSelect(ColorsEnum.PINK, "Pink", Color(0xFFFF72FC)),
+		ColorSelect(ColorsEnum.RED, "Red", Color(0xFF6E0017)),
+		ColorSelect(ColorsEnum.YELLOW, "Yellow", Color(0xFFE0AB00)),
+		ColorSelect(ColorsEnum.BLUE, "Blue", Color(0xFF184DA1)),
+		ColorSelect(ColorsEnum.WHITE, "White", Color(0xFFFFFFFF)),
+		ColorSelect(ColorsEnum.BLACK, "Black", Color(0xFF000000)),
+		ColorSelect(ColorsEnum.GRAY, "Gray", Color(0xFF6B6B6B))
 	)
 
 	val clothesCategories = listOf(
 		CategoryItem(
-			id = 1,
+			id = CategoriesEnum.TOPS,
 			titleId = R.string.items_tops
 		),
 		CategoryItem(
-			id = 2,
+			id = CategoriesEnum.BOTTOMS,
 			titleId = R.string.items_bottoms
 		),
 		CategoryItem(
-			id = 3,
+			id = CategoriesEnum.SHOES,
 			titleId = R.string.items_shoes
 		),
 		CategoryItem(
-			id = 4,
+			id = CategoriesEnum.ONEPIECES,
+			titleId = R.string.items_onepieces
+		),
+		CategoryItem(
+			id = CategoriesEnum.CARDIGANS,
 			titleId = R.string.items_cardigans
 		),
 		CategoryItem(
-			id = 5,
+			id = CategoriesEnum.COATS,
 			titleId = R.string.items_coats
 		),
 		CategoryItem(
-			id = 6,
+			id = CategoriesEnum.ACCESSORIES,
 			titleId = R.string.items_accessories
 		)
 	)

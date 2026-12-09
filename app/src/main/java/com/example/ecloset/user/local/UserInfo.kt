@@ -2,7 +2,7 @@ package com.example.ecloset.user.local
 
 import androidx.annotation.StringRes
 import java.time.LocalDate
-import com.example.ecloset.user.data.Presets.luminanceOptionsEnum as Luminance
+import com.example.ecloset.user.data.Presets.LuminanceOptionsEnum as Luminance
 
 data class UserInfo(
 	val id: Int,
@@ -16,9 +16,7 @@ data class UserInfo(
 		latitude = 55.7558,
 		longitude = 37.6173
 	),
-	val themeDynamic: Boolean = false,
-	val themePreset: String = "Violet",
-	val themeMode: Luminance = Luminance.SYSTEM
+	val themePrefs: ThemePreference? = null
 )
 
 data class LocationInfo(

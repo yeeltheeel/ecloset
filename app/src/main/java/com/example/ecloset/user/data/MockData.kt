@@ -5,6 +5,8 @@ import com.example.ecloset.user.local.ClosetItemData
 import com.example.ecloset.user.local.OutfitItemData
 import com.example.ecloset.user.local.UserInfo
 import java.time.LocalDate
+import com.example.ecloset.user.data.Presets.CategoriesEnum as Category
+import com.example.ecloset.user.data.Presets.ColorsEnum as Colors
 
 object MockData {
 	val testUser = UserInfo(
@@ -21,10 +23,10 @@ object MockData {
 			id = 1,
 			title = "White cotton t-shirt",
 			imageUrl = null,
-			category = 1,
+			category = Category.TOPS,
 			season = "Summer",
 			material = "Cotton",
-			color = 8,
+			color = Colors.WHITE,
 			occasion = "Casual",
 			dateAdded = LocalDate.of(2024, 1, 1)
 		),
@@ -32,10 +34,10 @@ object MockData {
 			id = 2,
 			title = "Blue denim jeans",
 			imageUrl = null,
-			category = 2,
+			category = Category.TOPS,
 			season = "All",
 			material = "Denim",
-			color = 7,
+			color = Colors.WHITE,
 			occasion = "Casual",
 			dateAdded = LocalDate.of(2024, 1, 2)
 		),
@@ -43,10 +45,10 @@ object MockData {
 			id = 3,
 			title = "Black leather jacket",
 			imageUrl = null,
-			category = 5,
+			category = Category.CARDIGANS, // COATS
 			season = "Autumn",
 			material = "Leather",
-			color = 9,
+			color = Colors.BLACK,
 			occasion = "Party",
 			dateAdded = LocalDate.of(2024, 1, 3)
 		),
@@ -54,10 +56,10 @@ object MockData {
 			id = 4,
 			title = "Floral summer dress",
 			imageUrl = null,
-			category = 1,
+			category = Category.ONEPIECES,
 			season = "Summer",
 			material = "Chiffon",
-			color = 4,
+			color = Colors.WHITE,
 			occasion = "Date",
 			dateAdded = LocalDate.of(2024, 1, 4)
 		),
@@ -65,10 +67,10 @@ object MockData {
 			id = 5,
 			title = "Grey wool sweater",
 			imageUrl = null,
-			category = 1,
+			category = Category.CARDIGANS,
 			season = "Winter",
 			material = "Wool",
-			color = 10,
+			color = Colors.GRAY,
 			occasion = "Casual",
 			dateAdded = LocalDate.of(2024, 1, 5)
 		),
@@ -76,10 +78,10 @@ object MockData {
 			id = 6,
 			title = "Beige chino pants",
 			imageUrl = null,
-			category = 2,
+			category = Category.BOTTOMS,
 			season = "Spring",
 			material = "Cotton",
-			color = 2,
+			color = Colors.BROWN,
 			occasion = "Work",
 			dateAdded = LocalDate.of(2024, 1, 6)
 		),
@@ -87,10 +89,10 @@ object MockData {
 			id = 7,
 			title = "Red silk blouse",
 			imageUrl = null,
-			category = 1,
+			category = Category.TOPS,
 			season = "Spring",
 			material = "Silk",
-			color = 5,
+			color = Colors.RED,
 			occasion = "Work",
 			dateAdded = LocalDate.of(2024, 1, 7)
 		),
@@ -98,10 +100,10 @@ object MockData {
 			id = 8,
 			title = "Navy pencil skirt",
 			imageUrl = null,
-			category = 2,
+			category = Category.BOTTOMS,
 			season = "All",
 			material = "Polyester",
-			color = 7,
+			color = Colors.BLUE,
 			occasion = "Work",
 			dateAdded = LocalDate.of(2024, 1, 8)
 		),
@@ -109,10 +111,10 @@ object MockData {
 			id = 9,
 			title = "White sneakers",
 			imageUrl = null,
-			category = 3,
+			category = Category.SHOES,
 			season = "All",
 			material = "Canvas",
-			color = 8,
+			color = Colors.WHITE,
 			occasion = "Casual",
 			dateAdded = LocalDate.of(2024, 1, 9)
 		),
@@ -120,10 +122,10 @@ object MockData {
 			id = 10,
 			title = "Brown trench coat",
 			imageUrl = null,
-			category = 5,
+			category = Category.COATS,
 			season = "Autumn",
 			material = "Cotton",
-			color = 2,
+			color = Colors.BROWN,
 			occasion = "Work",
 			dateAdded = LocalDate.of(2024, 1, 10)
 		)
@@ -137,7 +139,7 @@ object MockData {
 			imageUrl = null,
 			season = "Summer",
 			occasion = "Casual",
-			color = 8,
+			color = Colors.WHITE,
 			dateAdded = LocalDate.of(2024, 1, 11)
 		),
 		OutfitItemData(
@@ -146,7 +148,7 @@ object MockData {
 			imageUrl = null,
 			season = "Spring",
 			occasion = "Work",
-			color = 9,
+			color = Colors.BLACK,
 			dateAdded = LocalDate.of(2024, 1, 12)
 		),
 		OutfitItemData(
@@ -155,7 +157,7 @@ object MockData {
 			imageUrl = null,
 			season = "Autumn",
 			occasion = "Party",
-			color = 5,
+			color = Colors.RED,
 			dateAdded = LocalDate.of(2024, 1, 13)
 		)
 	)

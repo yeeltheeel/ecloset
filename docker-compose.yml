@@ -30,6 +30,7 @@ services:
     ports:
       - "${AI_PORT:-8000}:8000"
     environment:
+      APP_AI_BASE_URL: http://ai-service:8000
       HF_HOME: /app/.cache/huggingface
       SEGMENTATION_MODEL: u2net         # u2netp / isnet-general-use
     volumes:

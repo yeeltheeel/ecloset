@@ -19,6 +19,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.example.ecloset.ui.navigation.Routes
+import com.example.ecloset.user.data.Presets.DEFAULT_LOCATION
+import com.example.ecloset.user.local.LocationInfo
 import com.example.ecloset.user.local.viewmodels.HomeViewmodel
 import com.example.ecloset.user.local.viewmodels.UserViewModel
 
@@ -45,9 +47,7 @@ fun MainPage(
 			WeatherWidget(
 				modifier = Modifier
 					.fillMaxWidth(),
-				location = location?.location ?: "",
-				latitude = location?.latitude ?: .0,
-				longitude =location?.longitude ?: .0
+				location = location ?: DEFAULT_LOCATION
 			)
 		}
 		item {

@@ -4,18 +4,44 @@ import com.google.gson.annotations.SerializedName
 import java.time.LocalDate
 
 data class OutfitItemDto(
-	@SerializedName("id")
-	val id: Int,
-	@SerializedName("title")
-	val title: String,
-	@SerializedName("imageUrl")
-	val imageUrl: String?,
+	@SerializedName("outfitId")
+	val outfitId: Int,
 	@SerializedName("season")
-	val season: String,
+	val season: SeasonDto,
+	@SerializedName("color")
+	val color: String,
 	@SerializedName("occasion")
 	val occasion: String,
-	@SerializedName("color")
-	val color: Int,
 	@SerializedName("dateAdded")
-	val dateAdded: LocalDate
+	val dateAdded: LocalDate,
+	@SerializedName("timesWorn")
+	val timesWorn: Int,
+	@SerializedName("unavailable")
+	val unavailable: Boolean,
+	@SerializedName("imageUrl")
+	val imageUrl: String?,
+	@SerializedName("items")
+	val items: List<ClosetItemDto>
+)
+
+data class OutfitCreateRequest(
+	@SerializedName("seasonId")
+	val seasonId: Int,
+	@SerializedName("color")
+	val color: String,
+	@SerializedName("occasion")
+	val occasion: String,
+	@SerializedName("itemIds")
+	val itemIds: List<Int>
+)
+
+data class OutfitUpdateRequest(
+	@SerializedName("seasonId")
+	val seasonId: Int,
+	@SerializedName("color")
+	val color: String,
+	@SerializedName("occasion")
+	val occasion: String,
+	@SerializedName("itemIds")
+	val itemIds: List<Int>
 )

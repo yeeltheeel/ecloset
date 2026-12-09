@@ -6,24 +6,33 @@ import com.example.ecloset.user.local.ClosetItemData
 import com.example.ecloset.user.local.UserInfo
 import com.example.ecloset.user.local.datasource.LocalDataSource
 import com.example.ecloset.user.remote.datasource.UserRemoteDataSource
+import com.example.ecloset.user.remote.dto.ChangePasswordRequest
+import com.example.ecloset.user.remote.dto.UpdateUserRequestDto
+import com.example.ecloset.user.remote.dto.UserDto
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class UserRepository(
+@Singleton
+class UserRepository @Inject constructor(
 	private val remote: UserRemoteDataSource,
 	private val local: LocalDataSource,
 	private val modeManager: ConnectionModeManager
 ) {
-	private var currentUser: UserInfo = local.getUser()
+	private val isLocal get() = modeManager.isLocal()
 
-	suspend fun getUser(userId: Int): UserInfo {
-		val result = when (modeManager.current()) {
-			ConnectionMode.FORCE_MOCK -> local.getUser()
-			ConnectionMode.FORCE_REMOTE -> remote.getUser(userId).getOrThrow()
-			ConnectionMode.AUTO -> remote.getUser(userId).getOrNull() ?: local.getUser()
-		}
-		return result
+	suspend fun getProfile(): Result<UserInfo> {
+		return if (isLocal) local.getProfile() else remote.getProfile()
 	}
 
-	fun deleteUser(userId: Int){
-		// todo: remote
+	suspend fun updateProfile(request: UpdateUserRequestDto): Result<UserInfo> {
+		return if (isLocal) local.updateProfile(request) else remote.updateProfile(request)
+	}
+
+	suspend fun deleteProfile(): Result<Unit> {
+		return if (isLocal) local.deleteProfile() else remote.deleteProfile()
+	}
+
+	suspend fun changePassword(request: ChangePasswordRequest): Result<Unit> {
+		return if (isLocal) local.changePassword(request) else remote.changePassword(request)
 	}
 }

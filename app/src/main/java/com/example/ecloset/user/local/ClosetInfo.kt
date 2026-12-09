@@ -1,12 +1,8 @@
 package com.example.ecloset.user.local
 
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.launch
 import java.time.LocalDate
+import com.example.ecloset.user.data.Presets.CategoriesEnum as Category
+import com.example.ecloset.user.data.Presets.ColorsEnum as Colors
 
 data class PreviewListState<out T>(
 	val items: List<T> = emptyList(),
@@ -15,18 +11,23 @@ data class PreviewListState<out T>(
 )
 
 data class CategoryItem(
-	val id: Int,
+	val id: Category,
 	val titleId: Int
+)
+
+data class SeasonItem(
+	val id: Int,
+	val title: String // will be int
 )
 
 data class ClosetItemData(
 	override val id: Int,
 	override val title: String,
 	override val imageUrl: String?,
-	val category: Int, // same as CategoryItem.id
+	val category: Category, // same as CategoryItem.id
 	val season: String, // or Int if we go with season_id
 	val occasion: String,
-	val color: Int, // id in colorList
+	val color: Colors, // id in colorList
 	val material: String,
 	override val dateAdded: LocalDate = LocalDate.now()
 ) : PreviewCardData
@@ -37,7 +38,7 @@ data class OutfitItemData(
 	override val imageUrl: String?,
 	val season: String, // or Int if we go with season_id
 	val occasion: String,
-	val color: Int, // id in colorList
+	val color: Colors, // id in colorList
 	override val dateAdded: LocalDate = LocalDate.now()
 ) : PreviewCardData
 

@@ -6,55 +6,80 @@ import com.example.ecloset.user.local.ClosetItemData
 import com.example.ecloset.user.local.OutfitItemData
 import com.example.ecloset.user.local.datasource.LocalDataSource
 import com.example.ecloset.user.remote.datasource.OutfitsRemoteDataSource
+import com.example.ecloset.user.remote.dto.OutfitCreateRequest
+import com.example.ecloset.user.remote.dto.OutfitItemDto
+import com.example.ecloset.user.remote.dto.OutfitUpdateRequest
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class OutfitsRepository(
+@Singleton
+class OutfitsRepository @Inject constructor(
 	private val remote: OutfitsRemoteDataSource,
 	private val local: LocalDataSource,
 	private val modeManager: ConnectionModeManager
 ) {
-	private var cachedOutfits: List<OutfitItemData> = local.getOutfits()
-	private val cachedOutfitsFlow = MutableStateFlow<List<OutfitItemData>>(cachedOutfits)
+	private val isLocal get() = modeManager.isLocal()
 
-	suspend fun getOutfits(userId: Int): List<OutfitItemData> {
-		val result = when (modeManager.current()) {
-			ConnectionMode.FORCE_MOCK -> local.getOutfits()
-			ConnectionMode.FORCE_REMOTE -> remote.getOutfits(userId).getOrThrow()
-			ConnectionMode.AUTO -> remote.getOutfits(userId).getOrNull() ?: local.getOutfits()
-		}
-		cachedOutfits = result
-		return result
+	// crud
+	suspend fun getAllOutfits(): Result<List<OutfitItemData>> {
+		return if (isLocal) local.getAllOutfits() else remote.getAllOutfits()
 	}
 
-	fun getPreview(userId: Int, limit: Int): Flow<List<OutfitItemData>> {
-		val preview = cachedOutfitsFlow.map { outfits ->
-			outfits.take(limit)
-		}
-		return preview
+	suspend fun getOutfit(id: Int): Result<OutfitItemData> {
+		return if (isLocal) local.getOutfit(id) else remote.getOutfit(id)
 	}
 
-	fun addOutfit(outfit: OutfitItemData): Result<Unit> {
-		// TODO: Replace with remote.addItem() when endpoint is ready
-		cachedOutfits = cachedOutfits + outfit
-		return Result.success(Unit)
+	suspend fun createOutfit(request: OutfitCreateRequest, imageBytes: ByteArray): Result<OutfitItemData> {
+		return if (isLocal) local.createOutfit(request, imageBytes) else remote.createOutfit(request, imageBytes)
 	}
 
-	fun updateOutfit(id: Int, data: OutfitItemData): Result<Unit> {
-		// TODO: Replace with remote.updateItem() when endpoint is ready
-		val index = cachedOutfits.indexOfFirst { it.id == id }
-		if (index == -1)
-			return Result.failure(Exception("Item not found"))
-
-		cachedOutfits = cachedOutfits.toMutableList().apply { this[index] = data }
-		return Result.success(Unit)
+	suspend fun updateOutfit(id: Int, request: OutfitUpdateRequest, imageBytes: ByteArray?): Result<OutfitItemData> {
+		return if (isLocal) local.updateOutfit(id, request, imageBytes) else remote.updateOutfit(id, request, imageBytes)
 	}
 
-	fun removeOutfit(id: Int): Result<Unit> {
-		// TODO: Replace with remote.removeItem() when endpoint is ready
-		cachedOutfits = cachedOutfits.filterNot { it.id == id }
-		return Result.success(Unit)
+	suspend fun deleteOutfit(id: Int): Result<Unit> {
+		return if (isLocal) local.deleteOutfit(id) else remote.deleteOutfit(id)
+	}
+
+	// actions
+	suspend fun wearOutfit(id: Int): Result<OutfitItemData> {
+		return if (isLocal) local.wearOutfit(id) else remote.wearOutfit(id)
+	}
+
+	suspend fun addItemToOutfit(outfitId: Int, itemId: Int): Result<OutfitItemData> {
+		return if (isLocal) local.addItemToOutfit(outfitId, itemId) else remote.addItemToOutfit(outfitId, itemId)
+	}
+
+	suspend fun replaceItemInOutfit(outfitId: Int, oldItemId: Int, newItemId: Int): Result<OutfitItemData> {
+		return if (isLocal) local.replaceItemInOutfit(outfitId, oldItemId, newItemId) else remote.replaceItemInOutfit(outfitId, oldItemId, newItemId)
+	}
+
+	// filters
+	suspend fun getOutfitsByWeather(): Result<List<OutfitItemData>> {
+		return if (isLocal) local.getOutfitsByWeather() else remote.getOutfitsByWeather()
+	}
+
+	suspend fun getUnavailableOutfits(): Result<List<OutfitItemData>> {
+		return if (isLocal) local.getUnavailableOutfits() else remote.getUnavailableOutfits()
+	}
+
+	suspend fun getOutfitsByTimesWorn(count: Int): Result<List<OutfitItemData>> {
+		return if (isLocal) local.getOutfitsByTimesWorn(count) else remote.getOutfitsByTimesWorn(count)
+	}
+
+	suspend fun getOutfitsByTemperature(temp: Int): Result<List<OutfitItemData>> {
+		return if (isLocal) local.getOutfitsByTemperature(temp) else remote.getOutfitsByTemperature(temp)
+	}
+
+	suspend fun getOutfitsByOccasion(occasion: String): Result<List<OutfitItemData>> {
+		return if (isLocal) local.getOutfitsByOccasion(occasion) else remote.getOutfitsByOccasion(occasion)
+	}
+
+	suspend fun getOutfitsByColor(color: String): Result<List<OutfitItemData>> {
+		return if (isLocal) local.getOutfitsByColor(color) else remote.getOutfitsByColor(color)
 	}
 }

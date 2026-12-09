@@ -5,17 +5,15 @@
 	main:
 		functions:
 			connect backend in full:
-				dto, tokens, enums, api
-				call weather from backend
-			implement theme and weather viewmodel
-			crop image to square on upload (maybe)
+				dto, enums
+				Return type mismatch: expected 'Result<UserInfo>', actual 'Result<Any>'.
+			implement theme viewmodel
 		widgets:
 			location select
 			collage remove added item + singleton
 			filters block on closet
 			filters popup on outfits
-			outfit preview card grays out if item not available
-				(check field from db)
+			outfit preview card grays out if item not available (check field from db)
 		general:
 			closet:
 				image cache for outfit/item preview
@@ -26,6 +24,7 @@
 				resend code button with timer to otp page
 	medium:
 		add localizations for all hardcoded strings
+		crop image to square on upload
 		prettify weather widget with lottie
 		separate custom buttons
 		separate image with placeholder

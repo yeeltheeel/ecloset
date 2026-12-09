@@ -16,29 +16,27 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.example.ecloset.user.local.CurrentWeather
+import com.example.ecloset.user.local.LocationInfo
 import com.example.ecloset.user.local.WeatherUiState
-import com.example.ecloset.user.local.WeatherViewModel
+import com.example.ecloset.user.local.viewmodels.WeatherViewModel
 import kotlin.math.roundToInt
 
 @Composable
 fun WeatherWidget(
 	modifier: Modifier = Modifier,
-	// location: LocationInfo? = null,
-	location: String,
-	latitude: Double,
-	longitude: Double,
-	viewModel: WeatherViewModel = viewModel()
+	location: LocationInfo,
+	viewModel: WeatherViewModel = hiltViewModel()
 ) {
 	val state by viewModel.state.collectAsState()
 
-	LaunchedEffect(latitude, longitude) {
-		viewModel.loadWeatherIfNeeded(latitude, longitude)
+	LaunchedEffect(location.latitude, location.longitude) {
+		viewModel.loadWeatherIfNeeded(location.latitude, location.longitude)
 	}
 
 	val onRefresh: () -> Unit = {
-		viewModel.refresh(latitude, longitude) // (location.latitude, location.longitude)
+		viewModel.refresh(location.latitude, location.longitude)
 	}
 
 	Card(
@@ -54,7 +52,7 @@ fun WeatherWidget(
 		when (val s = state) {
 			is WeatherUiState.Loading -> LoadingContent()
 			is WeatherUiState.Error -> ErrorContent(s.message, onRefresh)
-			is WeatherUiState.Success -> SuccessContent(location, s.weather, onRefresh)
+			is WeatherUiState.Success -> SuccessContent(location.location, s.weather, onRefresh)
 		}
 	}
 	Spacer(modifier = Modifier.padding(vertical = 8.dp))

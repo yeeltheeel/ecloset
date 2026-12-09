@@ -31,6 +31,9 @@ app:
     access-expiration-ms: 3600000      # 60 минут
     refresh-expiration-ms: 2592000000  # 30 дней
 
+  ai:
+    base-url: ${APP_AI_BASE_URL:http://localhost:8000}
+
   upload:
     dir: uploads/items
     url-prefix: /uploads/items

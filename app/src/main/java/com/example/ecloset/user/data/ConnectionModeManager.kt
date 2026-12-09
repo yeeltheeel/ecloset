@@ -34,4 +34,8 @@ class ConnectionModeManager(private val prefs: SharedPreferences) {
 	}
 
 	fun current(): ConnectionMode = _mode.value
+
+	fun isLocal(): Boolean {
+		return current() == ConnectionMode.FORCE_MOCK
+	}
 }
