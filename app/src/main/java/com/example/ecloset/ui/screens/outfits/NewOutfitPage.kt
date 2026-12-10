@@ -42,6 +42,7 @@ import com.example.ecloset.user.local.ClosetItemData
 import com.example.ecloset.user.data.Presets.ColorSelect
 import com.example.ecloset.user.data.Presets.colorList
 import com.example.ecloset.user.local.viewmodels.NewOutfitViewmodel
+import com.example.ecloset.user.data.Presets.ColorsEnum as Colors
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -189,17 +190,19 @@ fun QuizBlock(
 	onClick: (
 		occasion: String,
 		location: String,
-		colors: List<Int>
-			) -> Unit
+		colors: List<Colors>
+	) -> Unit
 ){
 	val occasionList = listOf("Casual", "Party", "Business")
 	var occasion by remember { mutableIntStateOf(0) }
 	val locationList = listOf("Inside", "Outside", "Both")
 	var location by remember { mutableIntStateOf(0) }
-	var colors by remember { mutableStateOf(emptyList<ColorSelect>()) }
+	var colors by remember {
+		mutableStateOf(emptyList<ColorSelect>())
+	}
 
 	var selected by remember {
-		mutableStateOf<List<Int>>(emptyList())
+		mutableStateOf<List<Colors>>(emptyList())
 	}
 
 	Column(
@@ -260,7 +263,7 @@ fun QuizBlock(
 fun filterItems(
 	itemList: List<ClosetItemData>,
 	occasion: String? = null,
-	colors: List<Int> = emptyList()
+	colors: List<Colors> = emptyList()
 ) : MutableList<ClosetItemData> {
 	return itemList
 		.asSequence()

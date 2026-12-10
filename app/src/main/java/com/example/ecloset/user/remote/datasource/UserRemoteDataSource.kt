@@ -12,12 +12,12 @@ import javax.inject.Inject
 class UserRemoteDataSource @Inject constructor(
 	private val api: UserApi
 ) {
-	suspend fun getProfile(): Result<UserDto> = safeApiCall {
-		api.getProfile()
+	suspend fun getProfile(): Result<UserInfo> = safeApiCall {
+		api.getProfile().toUi()
 	}
 
-	suspend fun updateProfile(req: UpdateUserRequestDto): Result<UserDto> = safeApiCall {
-		api.updateProfile(req)
+	suspend fun updateProfile(req: UpdateUserRequestDto): Result<UserInfo> = safeApiCall {
+		api.updateProfile(req).toUi()
 	}
 
 	suspend fun deleteProfile(): Result<Unit> = safeApiCall {

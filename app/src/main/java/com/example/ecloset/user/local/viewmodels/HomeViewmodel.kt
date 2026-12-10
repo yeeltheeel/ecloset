@@ -27,12 +27,10 @@ class HomeViewmodel @Inject constructor(
 	private val currentUserId = sessionManager.currentUserId() ?: error("HomeViewModel requires an authenticated session")
 
 	val previewClothes: StateFlow<PreviewListState<ClosetItemData>> = clothesRepo.getPreview(
-		userId = currentUserId,
 		limit = PREVIEW_COUNT
 	).toPreviewState()
 
 	val previewOutfits: StateFlow<PreviewListState<OutfitItemData>> = outfitsRepo.getPreview(
-		userId = currentUserId,
 		limit = PREVIEW_COUNT
 	).toPreviewState()
 

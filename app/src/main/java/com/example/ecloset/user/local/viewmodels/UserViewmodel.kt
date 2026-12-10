@@ -3,12 +3,12 @@ package com.example.ecloset.user.local.viewmodels
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.ecloset.R
-import com.example.ecloset.user.data.DevLoginOverride
-import com.example.ecloset.user.data.MockData.testUser
 import com.example.ecloset.user.data.Presets
+import com.example.ecloset.user.data.Presets.DEFAULT_THEME
 import com.example.ecloset.user.data.SessionManager
 import com.example.ecloset.user.data.repo.UserRepository
 import com.example.ecloset.user.local.LocationInfo
+import com.example.ecloset.user.local.ThemePreference
 import com.example.ecloset.user.local.UpdateResult
 import com.example.ecloset.user.local.UserInfo
 import com.example.ecloset.user.local.UserState
@@ -37,10 +37,12 @@ class UserViewModel @Inject constructor(
 	}
 
 	init {
+		// If in debug and no session, create one (Fixed to include refreshToken)
 		if (sessionManager.currentUserId() == null) {
 			sessionManager.setSession(
-				DEV_USER_ID,
-				"dev-token"
+				userId = DEV_USER_ID,
+				accessToken = "dev-token",
+				refreshToken = "dev-refresh-token"
 			)
 		}
 
@@ -49,38 +51,31 @@ class UserViewModel @Inject constructor(
 				if (session == null) {
 					_userState.value = UserState()
 				} else {
-					loadAccount(session.userId)
+					loadAccount()
 				}
 			}
 		}
 	}
 
-	fun loadAccount(userId: Int){
+	fun loadAccount(){
 		viewModelScope.launch {
-			_userState.update {
-				it.copy(
-					isLoading = true,
-					error = null
-				)
-			}
+			_userState.update { it.copy(isLoading = true, error = null) }
 
-			try {
-				val user = userRepo.getUser(userId)
-				_userState.update {
-					it.copy(
-						user = user,
-						isLoading = false,
-						loggedIn = true
-					)
+			userRepo.getProfile().fold(
+				onSuccess = { user ->
+					_userState.update {
+						it.copy(
+							user = user,
+							isLoading = false,
+							loggedIn = true
+						)
+					}
+				},
+				onFailure = { error ->
+					_userState.update { it.copy(isLoading = false) }
+					_updateResult.value = UpdateResult.Invalid(R.string.error_generic)
 				}
-			} catch (e: Exception) {
-				_userState.update {
-					it.copy(isLoading = false)
-				}
-				_updateResult.value = UpdateResult.Invalid(
-					R.string.error_generic
-				)
-			}
+			)
 		}
 	}
 
@@ -131,19 +126,34 @@ class UserViewModel @Inject constructor(
 
 	fun updateThemeDynamic(enabled: Boolean) {
 		updateUser {
-			it.copy(themeDynamic = enabled)
+			val newThemePrefs = ThemePreference(
+				themeDynamic = enabled,
+				themeMode = it.themePrefs?.themeMode ?: DEFAULT_THEME.themeMode,
+				themePreset = it.themePrefs?.themePreset ?: DEFAULT_THEME.themePreset
+			)
+			it.copy(themePrefs = newThemePrefs)
 		}
 	}
 
 	fun updateThemePreset(preset: String) {
 		updateUser {
-			it.copy(themePreset = preset)
+			val newThemePrefs = ThemePreference(
+				themeDynamic = it.themePrefs?.themeDynamic ?: DEFAULT_THEME.themeDynamic,
+				themeMode = it.themePrefs?.themeMode ?: DEFAULT_THEME.themeMode,
+				themePreset = preset
+			)
+			it.copy(themePrefs = newThemePrefs)
 		}
 	}
 
-	fun updateThemeMode(mode: Presets.luminanceOptionsEnum) {
+	fun updateThemeMode(mode: Presets.LuminanceOptionsEnum) {
 		updateUser {
-			it.copy(themeMode = mode)
+			val newThemePrefs = ThemePreference(
+				themeDynamic = it.themePrefs?.themeDynamic ?: DEFAULT_THEME.themeDynamic,
+				themeMode = mode,
+				themePreset = it.themePrefs?.themePreset ?: DEFAULT_THEME.themePreset
+			)
+			it.copy(themePrefs = newThemePrefs)
 		}
 	}
 
@@ -159,7 +169,11 @@ class UserViewModel @Inject constructor(
 	}
 
 	fun deleteAccount(userId: Int){
-		userRepo.deleteUser(userId)
-		logOut()
+		viewModelScope.launch {
+			userRepo.deleteProfile().fold(
+				onSuccess = { logOut() },
+				onFailure = { _updateResult.value = UpdateResult.Invalid(R.string.error_generic) }
+			)
+		}
 	}
 }

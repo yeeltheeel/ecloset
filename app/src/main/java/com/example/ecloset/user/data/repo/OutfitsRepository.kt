@@ -29,6 +29,15 @@ class OutfitsRepository @Inject constructor(
 		return if (isLocal) local.getAllOutfits() else remote.getAllOutfits()
 	}
 
+	fun getPreview(limit: Int = 10): Flow<List<OutfitItemData>> = flow {
+		val result = getAllOutfits()
+		if (result.isSuccess) {
+			emit(result.getOrThrow().take(limit))
+		} else {
+			throw result.exceptionOrNull() ?: Exception("Unknown error")
+		}
+	}
+
 	suspend fun getOutfit(id: Int): Result<OutfitItemData> {
 		return if (isLocal) local.getOutfit(id) else remote.getOutfit(id)
 	}

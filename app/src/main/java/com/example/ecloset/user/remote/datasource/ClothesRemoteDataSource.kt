@@ -16,28 +16,28 @@ class ClothesRemoteDataSource @Inject constructor(
 	private val api: ClothesApi
 ) {
 	// basic crud
-	suspend fun getAllItems() = safeApiCall {
-		api.getAllItems()
+	suspend fun getAllItems(): Result<List<ClosetItemData>> = safeApiCall {
+		api.getAllItems().map { it.toUi() }
 	}
 
-	suspend fun getItem(id: Int) = safeApiCall {
-		api.getItem(id)
+	suspend fun getItem(id: Int): Result<ClosetItemData> = safeApiCall {
+		api.getItem(id).toUi()
 	}
 
-	suspend fun createItem(req: ItemCreateRequest) = safeApiCall {
-		api.createItem(req)
+	suspend fun createItem(req: ItemCreateRequest): Result<ClosetItemData> = safeApiCall {
+		api.createItem(req).toUi()
 	}
 
-	suspend fun updateItem(id: Int, req: ItemUpdateRequest) = safeApiCall {
-		api.updateItem(id, req)
+	suspend fun updateItem(id: Int, req: ItemUpdateRequest): Result<ClosetItemData> = safeApiCall {
+		api.updateItem(id, req).toUi()
 	}
 
-	suspend fun deleteItem(id: Int) = safeApiCall {
+	suspend fun deleteItem(id: Int): Result<Unit> = safeApiCall {
 		api.deleteItem(id)
 	}
 
-	suspend fun wearItem(id: Int) = safeApiCall {
-		api.wearItem(id)
+	suspend fun wearItem(id: Int): Result<ClosetItemData> = safeApiCall {
+		api.wearItem(id).toUi()
 	}
 
 	// multipart
@@ -50,31 +50,31 @@ class ClothesRemoteDataSource @Inject constructor(
 	}
 
 	// filters
-	suspend fun getItemsByWeather() = safeApiCall {
-		api.getItemsByWeather()
+	suspend fun getItemsByWeather(): Result<List<ClosetItemData>> = safeApiCall {
+		api.getItemsByWeather().map { it.toUi() }
 	}
 
-	suspend fun getItemsByTimesWorn(count: Int) = safeApiCall {
-		api.getItemsByTimesWorn(count)
+	suspend fun getItemsByTimesWorn(count: Int): Result<List<ClosetItemData>> = safeApiCall {
+		api.getItemsByTimesWorn(count).map { it.toUi() }
 	}
 
-	suspend fun getItemsByTemperature(temp: Int) = safeApiCall {
-		api.getItemsByTemperature(temp)
+	suspend fun getItemsByTemperature(temp: Int): Result<List<ClosetItemData>> = safeApiCall {
+		api.getItemsByTemperature(temp).map { it.toUi() }
 	}
 
-	suspend fun getItemsByOccasion(occasion: String) = safeApiCall {
-		api.getItemsByOccasion(occasion)
+	suspend fun getItemsByOccasion(occasion: String): Result<List<ClosetItemData>> = safeApiCall {
+		api.getItemsByOccasion(occasion).map { it.toUi() }
 	}
 
-	suspend fun getItemsByMaterial(material: String) = safeApiCall {
-		api.getItemsByMaterial(material)
+	suspend fun getItemsByMaterial(material: String): Result<List<ClosetItemData>> = safeApiCall {
+		api.getItemsByMaterial(material).map { it.toUi() }
 	}
 
-	suspend fun getItemsByColor(color: String) = safeApiCall {
-		api.getItemsByColor(color)
+	suspend fun getItemsByColor(color: String): Result<List<ClosetItemData>> = safeApiCall {
+		api.getItemsByColor(color).map { it.toUi() }
 	}
 
-	suspend fun getItemsByCategory(category: String) = safeApiCall {
-		api.getItemsByCategory(category)
+	suspend fun getItemsByCategory(category: String): Result<List<ClosetItemData>> = safeApiCall {
+		api.getItemsByCategory(category).map { it.toUi() }
 	}
 }

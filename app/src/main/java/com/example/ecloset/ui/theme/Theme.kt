@@ -11,7 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import com.example.ecloset.user.data.Presets.luminanceOptionsEnum as Luminance
+import com.example.ecloset.user.data.Presets.LuminanceOptionsEnum as Luminance
 
 @Composable
 fun EClosetTheme(

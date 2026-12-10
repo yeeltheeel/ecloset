@@ -29,6 +29,8 @@ data class ClosetItemData(
 	val occasion: String,
 	val color: Colors, // id in colorList
 	val material: String,
+	val brand: String = "noname",
+	val price: Double = 0.0,
 	override val dateAdded: LocalDate = LocalDate.now()
 ) : PreviewCardData
 

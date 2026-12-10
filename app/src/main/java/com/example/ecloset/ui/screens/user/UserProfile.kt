@@ -47,9 +47,10 @@ import com.example.ecloset.ui.components.EditableLabel
 import com.example.ecloset.ui.components.GroupSubTitle
 import com.example.ecloset.ui.components.RadioGroupBlock
 import com.example.ecloset.user.data.Presets
+import com.example.ecloset.user.data.Presets.DEFAULT_THEME
 import com.example.ecloset.user.data.Presets.locations
 import com.example.ecloset.user.data.Presets.luminanceOptions
-import com.example.ecloset.user.data.Presets.luminanceOptionsEnum as Luminance
+import com.example.ecloset.user.data.Presets.LuminanceOptionsEnum as Luminance
 import com.example.ecloset.user.data.Presets.themePresets
 import com.example.ecloset.user.data.Presets.selectOptions
 
@@ -199,9 +200,10 @@ fun UserProfile(
 
 			}
 			item {
-				val themeDynamic = user?.themeDynamic ?: false
-				val themePreset = user?.themePreset ?: themePresets.first()
-				val themeLuminance = user?.themeMode ?: Luminance.SYSTEM
+				val userTheme = user?.themePrefs ?: DEFAULT_THEME
+				val themeDynamic = userTheme.themeDynamic
+				val themePreset = userTheme.themePreset
+				val themeLuminance = userTheme.themeMode
 
 				GroupTitle(
 					title = stringResource(R.string.theme_title)

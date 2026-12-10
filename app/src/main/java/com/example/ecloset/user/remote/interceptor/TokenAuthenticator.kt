@@ -8,11 +8,17 @@ import okhttp3.Authenticator
 import okhttp3.Request
 import okhttp3.Response
 import okhttp3.Route
+import javax.inject.Provider
 
 class TokenAuthenticator(
 	private val sessionManager: SessionManager,
 	private val authApi: AuthApi
 ) : Authenticator {
+	constructor(
+		sessionManager: SessionManager,
+		authApiProvider: Provider<AuthApi>
+	) : this(sessionManager, authApiProvider.get())
+
 	override fun authenticate(route: Route?, response: Response): Request? {
 		// avoid infinite loops
 		if (responseCount(response) >= 2)

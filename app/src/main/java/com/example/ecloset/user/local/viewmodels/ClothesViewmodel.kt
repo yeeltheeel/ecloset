@@ -8,6 +8,8 @@ import com.example.ecloset.user.data.repo.ClothesRepository
 import com.example.ecloset.user.local.ClosetError
 import com.example.ecloset.user.local.ClosetItemData
 import com.example.ecloset.user.local.ClosetItemState
+import com.example.ecloset.user.remote.dto.ItemCreateRequest
+import com.example.ecloset.user.remote.dto.ItemUpdateRequest
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -18,8 +20,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class ClosetItemViewModel @Inject constructor(
-	private val clothesRepo: ClothesRepository,
-	private val sessionManager: SessionManager
+	private val clothesRepo: ClothesRepository
 ): ViewModel() {
 	private val _itemStateFlow = MutableStateFlow(ClosetItemState())
 	val itemState: StateFlow<ClosetItemState> = _itemStateFlow.asStateFlow()
@@ -27,75 +28,53 @@ class ClosetItemViewModel @Inject constructor(
 	private val _closetError = MutableStateFlow<ClosetError?>(null)
 	val closetError: StateFlow<ClosetError?> = _closetError.asStateFlow()
 
-	private val currentUserId = sessionManager.currentUserId() ?: error("ClothesViewModel requires an authenticated session")
-
 	init {
 		loadAll()
 	}
 
 	fun loadAll(){
 		viewModelScope.launch {
-			_itemStateFlow.update {
-				it.copy(isLoading = true, error = null)
-			}
+			_itemStateFlow.update { it.copy(isLoading = true, error = null) }
 
-			try {
-				val items = clothesRepo.getClothes(currentUserId)
-				_itemStateFlow.update {
-					it.copy(items = items, isLoading = false)
-				}
-
-				if (items.isEmpty()) {
-					_itemStateFlow.update {
-						it.copy(error = R.string.error_generic)
+			// No userId needed, JWT handles it
+			clothesRepo.getAllItems().fold(
+				onSuccess = { items ->
+					_itemStateFlow.update { it.copy(items = items, isLoading = false) }
+					if (items.isEmpty()) {
+						_itemStateFlow.update { it.copy(error = R.string.error_generic) }
 					}
-				}
-			} catch (e: Exception) {
-				_itemStateFlow.update {
-					it.copy(isLoading = false)
-				}
-				_closetError.value = ClosetError.Resource(
-					R.string.error_generic
-				)
-			}
-		}
-	}
-
-	fun addNewItem(item: ClosetItemData){
-		viewModelScope.launch {
-			_itemStateFlow.update {
-				it.copy(isLoading = true, error = null)
-			}
-
-			clothesRepo.addItem(item).fold(
-				onSuccess = { loadAll() },
+				},
 				onFailure = {
-					_itemStateFlow.update {
-						it.copy(isLoading = false)
-					}
-					_closetError.value = ClosetError.Resource(
-						R.string.error_generic
-					)
+					_itemStateFlow.update { it.copy(isLoading = false) }
+					_closetError.value = ClosetError.Resource(R.string.error_generic)
 				}
 			)
 		}
 	}
 
-	fun updateItem(id: Int, data: ClosetItemData){
+	fun addNewItem(req: ItemCreateRequest){
 		viewModelScope.launch {
-			_itemStateFlow.update {
-				it.copy(isLoading = true, error = null)
-			}
+			_itemStateFlow.update { it.copy(isLoading = true, error = null) }
 
-			clothesRepo.updateItem(id, data).fold(
+			clothesRepo.createItem(req).fold(
 				onSuccess = { loadAll() },
 				onFailure = {
-					_itemStateFlow.update {
-						it.copy(isLoading = false)
-					}
-					_closetError.value = ClosetError.Resource(
-						R.string.error_generic
-					)
+					_itemStateFlow.update { it.copy(isLoading = false) }
+					_closetError.value = ClosetError.Resource(R.string.error_generic)
+				}
+			)
+		}
+	}
+
+	fun updateItem(id: Int, req: ItemUpdateRequest){
+		viewModelScope.launch {
+			_itemStateFlow.update { it.copy(isLoading = true, error = null) }
+
+			clothesRepo.updateItem(id, req).fold(
+				onSuccess = { loadAll() },
+				onFailure = {
+					_itemStateFlow.update { it.copy(isLoading = false) }
+					_closetError.value = ClosetError.Resource(R.string.error_generic)
 				}
 			)
 		}
@@ -103,19 +82,13 @@ class ClosetItemViewModel @Inject constructor(
 
 	fun removeItem(id: Int){
 		viewModelScope.launch {
-			_itemStateFlow.update {
-				it.copy(isLoading = true, error = null)
-			}
+			_itemStateFlow.update { it.copy(isLoading = true, error = null) }
 
-			clothesRepo.removeItem(id).fold(
+			clothesRepo.deleteItem(id).fold(
 				onSuccess = { loadAll() },
 				onFailure = {
-					_itemStateFlow.update {
-						it.copy(isLoading = false)
-					}
-					_closetError.value = ClosetError.Resource(
-						R.string.error_generic
-					)
+					_itemStateFlow.update { it.copy(isLoading = false) }
+					_closetError.value = ClosetError.Resource(R.string.error_generic)
 				}
 			)
 		}

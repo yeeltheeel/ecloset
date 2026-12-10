@@ -27,7 +27,7 @@ fun mapCategoryEnumToSwaggerString(category: Category): String {
 		Category.TOPS -> "T_SHIRT" // Default top
 		Category.BOTTOMS -> "PANTS"   // Default bottom
 		Category.SHOES -> "SHOES"
-		Category.ONEPIECES -> "SINGLE PIECES"
+		Category.ONEPIECES -> "DRESS"
 		Category.CARDIGANS -> "JACKET"
 		Category.COATS -> "COAT"
 		Category.ACCESSORIES -> "ACCESSORIES"
@@ -49,6 +49,21 @@ fun mapColorToUiEnum(swaggerColor: String): Colors {
 		"GRAY" -> Colors.GRAY
 		"ORANGE" -> Colors.YELLOW
 		else -> Colors.BLACK
+	}
+}
+
+fun mapColorEnumToSwaggerString(color: Colors): String {
+	return when (color) {
+		Colors.GREEN -> "GREEN"
+		Colors.BROWN -> "BROWN"
+		Colors.PURPLE -> "PURPLE"
+		Colors.PINK -> "PINK"
+		Colors.RED -> "RED"
+		Colors.YELLOW -> "YELLOW"
+		Colors.BLUE -> "BLUE"
+		Colors.WHITE -> "WHITE"
+		Colors.BLACK -> "BLACK"
+		Colors.GRAY -> "GRAY"
 	}
 }
 

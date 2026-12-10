@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
@@ -23,9 +24,17 @@ class NewOutfitViewmodel @Inject constructor(
 	private val outfitsRepo: OutfitsRepository,
 	private val sessionManager: SessionManager
 ): ViewModel() {
-	private val currentUserId = sessionManager.currentUserId() ?: error("NewOutfitViewModel requires an authenticated session")
+	private val currentUserId = sessionManager.currentUserId() ?:
+		error("NewOutfitViewModel requires an authenticated session")
 
-	val clothesList: StateFlow<PreviewListState<ClosetItemData>> = clothesRepo.getAllClothes().toPreviewState()
+	val clothesList: StateFlow<PreviewListState<ClosetItemData>> = flow {
+		val result = clothesRepo.getAllItems()
+		if (result.isSuccess) {
+			emit(result.getOrThrow())
+		} else {
+			throw result.exceptionOrNull() ?: Exception("Unknown error")
+		}
+	}.toPreviewState()
 
 	private fun <T> Flow<List<T>>.toPreviewState(): StateFlow<PreviewListState<T>> = map {
 		PreviewListState(items = it, isLoading = false)

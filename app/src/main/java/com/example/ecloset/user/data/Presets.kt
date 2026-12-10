@@ -4,6 +4,7 @@ import androidx.compose.ui.graphics.Color
 import com.example.ecloset.R
 import com.example.ecloset.user.local.CategoryItem
 import com.example.ecloset.user.local.LocationInfo
+import com.example.ecloset.user.local.ThemePreference
 
 object Presets {
 	// localize later (prob will be list<int>)
@@ -15,16 +16,24 @@ object Presets {
 		DYNAMIC
 	}
 
+	val selectOptionsPresets = listOf(
+		"Static",
+		"Dynamic"
+	)
+
 	enum class LuminanceOptionsEnum {
 		LIGHT,
 		DARK,
 		SYSTEM
 	}
 
-	val themePresets = listOf("None", "Violet", "Sage", "Amber", "Indigo", "Rose")
-	//  Нет, Сиреневый, Зеленый, Оранжевый, Синий, Розовый (надо аналогично красиво)
+	val selectModePresets = listOf(
+		"Light",
+		"Dark",
+		"System"
+	)
 
-	enum class themePresetsEnum {
+	enum class ThemePresetsEnum {
 		NONE,
 		VIOLET,
 		SAGE,
@@ -32,6 +41,25 @@ object Presets {
 		INDIGO,
 		ROSE
 	}
+
+	val themePresets = listOf("None", "Violet", "Sage", "Amber", "Indigo", "Rose")
+	//  Нет, Сиреневый, Зеленый, Оранжевый, Синий, Розовый (надо аналогично красиво)
+
+	val selectThemePresets = listOf(
+		"None",
+		"Violet",
+		"Sage",
+		"Amber",
+		"Indigo",
+		"Rose"
+	)
+
+	val DEFAULT_THEME = ThemePreference(
+		themeDynamic = false,
+		themePreset = themePresets.first(),
+		themeMode =LuminanceOptionsEnum.SYSTEM,
+
+	)
 
 	val locations = emptyList<LocationInfo>() // fetch remote, for weather
 
@@ -83,6 +111,8 @@ object Presets {
 		ColorSelect(ColorsEnum.BLACK, "Black", Color(0xFF000000)),
 		ColorSelect(ColorsEnum.GRAY, "Gray", Color(0xFF6B6B6B))
 	)
+
+	val DEFAULT_COLOR = colorList[9]
 
 	val clothesCategories = listOf(
 		CategoryItem(

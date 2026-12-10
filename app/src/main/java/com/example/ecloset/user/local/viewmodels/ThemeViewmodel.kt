@@ -1,8 +1,8 @@
 package com.example.ecloset.user.local.viewmodels
 
 import androidx.lifecycle.ViewModel
-import com.example.ecloset.user.data.Presets.themePresetsEnum as ThemeColors
-import com.example.ecloset.user.data.Presets.luminanceOptionsEnum as Luminescence
+import com.example.ecloset.user.data.Presets.ThemePresetsEnum as ThemeColors
+import com.example.ecloset.user.data.Presets.LuminanceOptionsEnum as Luminescence
 import com.example.ecloset.user.data.SessionManager
 import com.example.ecloset.user.local.ThemeState
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -15,8 +15,14 @@ import javax.inject.Inject
 class ThemeViewmodel @Inject constructor(
 	private val sessionManager: SessionManager
 ): ViewModel() {
+	private val currentUserId = sessionManager.currentUserId() ?:
+		error("ThemeViewModel requires an authenticated session")
 	private val _themeState = MutableStateFlow(ThemeState())
 	val themeState: StateFlow<ThemeState> = _themeState.asStateFlow()
+
+	init{
+
+	}
 
 	fun setColor(newColor: ThemeColors){
 

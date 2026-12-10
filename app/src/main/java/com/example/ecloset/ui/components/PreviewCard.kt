@@ -40,6 +40,7 @@ import androidx.navigation.internal.NavContext
 import coil3.compose.AsyncImage
 import com.example.ecloset.R
 import com.example.ecloset.ui.navigation.Routes
+import com.example.ecloset.user.data.Presets.DEFAULT_COLOR
 import com.example.ecloset.user.data.Presets.clothesCategories
 import com.example.ecloset.user.local.CategoryItem
 import com.example.ecloset.user.local.ClosetItemData
@@ -228,12 +229,15 @@ fun CardDetails(
 						value = data.occasion
 					)
 
+					val itemColor = colorList.find {
+						it.id == data.color
+					} ?: DEFAULT_COLOR
 					PreviewComposeLabel(
 						title = stringResource(R.string.item_occasion_text),
 						value = {
 							LabelText(
-								text = colorList[data.color - 1].name,
-								color = colorList[data.color - 1].value,
+								text = itemColor.name,
+								color = itemColor.value,
 								textColor = MaterialTheme.colorScheme.tertiary
 							)
 						}
@@ -245,10 +249,13 @@ fun CardDetails(
 						value = data.season
 					)
 
+					val itemCategory = clothesCategories.find {
+						it.id == data.category
+					}
 					PreviewLabel(
 						title = stringResource(R.string.item_category_text),
 						value = stringResource(
-							clothesCategories[data.category].titleId
+							itemCategory?.titleId ?: R.string.unknown_option_text
 						)
 					)
 
@@ -257,12 +264,15 @@ fun CardDetails(
 						value = data.occasion
 					)
 
+					val itemColor = colorList.find {
+						it.id == data.color
+					} ?: DEFAULT_COLOR
 					PreviewComposeLabel(
 						title = stringResource(R.string.item_occasion_text),
 						value = {
 							LabelText(
-								text = colorList[data.color - 1].name,
-								color = colorList[data.color - 1].value,
+								text = itemColor.name,
+								color = itemColor.value,
 								textColor = MaterialTheme.colorScheme.tertiary
 							)
 						}

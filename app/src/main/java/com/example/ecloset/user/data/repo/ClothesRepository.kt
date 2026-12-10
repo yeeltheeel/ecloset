@@ -12,6 +12,7 @@ import com.example.ecloset.user.remote.dto.ItemUpdateRequest
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
@@ -27,12 +28,17 @@ class ClothesRepository @Inject constructor(
 	private val isLocal get() = modeManager.isLocal()
 
 	// crud
-	suspend fun getAllItems(): Result<List<ClosetItemDto>> {
-		val itemsDto =  if (isLocal)
-			local.getAllItems()
-		else
-			remote.getAllItems()
-		return itemsDto
+	suspend fun getAllItems(): Result<List<ClosetItemData>> {
+		return if (isLocal) local.getAllItems() else remote.getAllItems()
+	}
+
+	fun getPreview(limit: Int = 10): Flow<List<ClosetItemData>> = flow {
+		val result = getAllItems()
+		if (result.isSuccess) {
+			emit(result.getOrThrow().take(limit))
+		} else {
+			throw result.exceptionOrNull() ?: Exception("Unknown error")
+		}
 	}
 
 	suspend fun getItem(id: Int): Result<ClosetItemData> {

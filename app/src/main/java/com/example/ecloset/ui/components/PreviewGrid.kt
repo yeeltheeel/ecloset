@@ -34,6 +34,7 @@ import com.example.ecloset.R
 import com.example.ecloset.user.data.Presets.ColorSelect
 import com.example.ecloset.user.local.CategoryItem
 import com.example.ecloset.user.local.PreviewCardData
+import com.example.ecloset.user.data.Presets.ColorsEnum as Colors
 
 private const val LOAD_LIMIT = 15
 
@@ -119,8 +120,8 @@ fun GridHeader(
 fun MultiSelectColorGrid(
 	title: String,
 	itemList: List<ColorSelect>,
-	selectedIds: List<Int>,
-	onSelected: (List<Int>) -> Unit
+	selectedIds: List<Colors>,
+	onSelected: (List<Colors>) -> Unit
 ) {
 	Text(
 		text = title,

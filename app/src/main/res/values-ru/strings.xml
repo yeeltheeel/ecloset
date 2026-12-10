@@ -82,4 +82,5 @@
     <string name="remove_warning">Вы уверены? это действие нельзя будет отменить</string>
     <string name="item_occasion_text">Событие</string>
     <string name="item_category_text">Категория</string>
+    <string name="unknown_option_text">Неизвестно</string>
 </resources>

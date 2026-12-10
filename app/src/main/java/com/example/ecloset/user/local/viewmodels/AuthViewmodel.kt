@@ -11,12 +11,15 @@ import com.example.ecloset.user.local.LoginFormState
 import com.example.ecloset.user.local.MIN_PASSWORD_LENGTH
 import com.example.ecloset.user.local.RegFormState
 import com.example.ecloset.user.local.UserState
+import com.example.ecloset.user.remote.dto.LoginRequestDto
+import com.example.ecloset.user.remote.dto.RegisterRequestDto
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.time.LocalDate
 import javax.inject.Inject
 
 @HiltViewModel
@@ -34,26 +37,15 @@ class AuthViewModel @Inject constructor(
 	private val _authResult = MutableStateFlow<AuthResult?>(null)
 	val authResult: StateFlow<AuthResult?> = _authResult.asStateFlow()
 
-	 init{ }
-
 	fun register() {
 		val current = _regFormState.value
 
-		val usernameError = if (current.username.isBlank())
-			R.string.username_error else null
-		val emailError = if (!current.email.isValidEmail())
-			R.string.email_error else null
-		val passwordError = if (current.password.length < MIN_PASSWORD_LENGTH)
-			R.string.password_error else null
-		val confirmError = if (current.password != current.confirmPassword)
-			R.string.confirm_password_error else null
+		val usernameError = if (current.username.isBlank()) R.string.username_error else null
+		val emailError = if (!current.email.isValidEmail()) R.string.email_error else null
+		val passwordError = if (current.password.length < MIN_PASSWORD_LENGTH) R.string.password_error else null
+		val confirmError = if (current.password != current.confirmPassword) R.string.confirm_password_error else null
 
-		val hasErrors = listOfNotNull(
-			usernameError,
-			emailError,
-			passwordError,
-			confirmError
-		).isNotEmpty()
+		val hasErrors = listOfNotNull(usernameError, emailError, passwordError, confirmError).isNotEmpty()
 
 		if (hasErrors) {
 			_regFormState.update {
@@ -71,26 +63,32 @@ class AuthViewModel @Inject constructor(
 			_regFormState.update { it.copy(isSubmitting = true) }
 			_authResult.value = null
 
-			val result = try {
-				val response = authRepository.register(
+			val result = authRepository.register(
+				RegisterRequestDto(
 					username = current.username,
 					email = current.email,
 					password = current.password,
-					code = current.code
+					birthday = LocalDate.now() // current.birthday
 				)
-				sessionManager.setSession(
-					userId = response.userId.toInt(),
-					token  = response.token
-				)
-				AuthResult.Success(
-					token = response.token,
-					userId = response.userId
-				)
-			} catch (e: Exception) {
-				AuthResult.Failure(R.string.error_generic)
-			}
+			)
 
-			_authResult.value = result
+			result.fold(
+				onSuccess = { response ->
+					sessionManager.setSession(
+						userId = response.userId,
+						accessToken = response.accessToken,
+						refreshToken = response.refreshToken
+					)
+					_authResult.value = AuthResult.Success(
+						userId = response.userId.toString(),
+						token = response.accessToken
+					)
+				},
+				onFailure = { error ->
+					_authResult.value = AuthResult.Failure(R.string.error_generic)
+				}
+			)
+
 			_regFormState.update { it.copy(isSubmitting = false) }
 		}
 	}
@@ -98,10 +96,8 @@ class AuthViewModel @Inject constructor(
 	fun login() {
 		val current = _loginFormState.value
 
-		val emailError = if (!current.email.isValidEmail())
-			R.string.email_error else null
-		val passwordError = if (current.password.length < MIN_PASSWORD_LENGTH)
-			R.string.password_error else null
+		val emailError = if (!current.email.isValidEmail()) R.string.email_error else null
+		val passwordError = if (current.password.length < MIN_PASSWORD_LENGTH) R.string.password_error else null
 
 		if (emailError != null || passwordError != null) {
 			_loginFormState.update {
@@ -117,28 +113,31 @@ class AuthViewModel @Inject constructor(
 			_loginFormState.update { it.copy(isSubmitting = true) }
 			_authResult.value = null
 
-			val result = try {
-				val response = authRepository.login(
+			val result = authRepository.login(
+				LoginRequestDto(
 					email = current.email,
-					password = current.password,
-					code = current.confirmCode
+					password = current.password
 				)
-				sessionManager.setSession(
-					userId = response.userId.toInt(),
-					token  = response.token
-				)
-				AuthResult.Success(
-					token = response.token,
-					userId = response.userId
-				)
-			} catch (e: Exception) {
-				AuthResult.Failure(R.string.error_generic)
-			}
-			_authResult.value = result
+			)
 
-			_loginFormState.update {
-				it.copy(isSubmitting = false)
-			}
+			result.fold(
+				onSuccess = { response ->
+					sessionManager.setSession(
+						userId = response.userId,
+						accessToken = response.accessToken,
+						refreshToken = response.refreshToken
+					)
+					_authResult.value = AuthResult.Success(
+						userId = response.userId.toString(),
+						token = response.accessToken
+					)
+				},
+				onFailure = { error ->
+					_authResult.value = AuthResult.Failure(R.string.error_generic)
+				}
+			)
+
+			_loginFormState.update { it.copy(isSubmitting = false) }
 		}
 	}
 

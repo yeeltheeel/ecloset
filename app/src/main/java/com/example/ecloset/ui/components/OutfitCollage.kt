@@ -2,6 +2,7 @@ package com.example.ecloset.ui.components
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -18,10 +19,14 @@ import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -125,7 +130,8 @@ fun OutfitCollageCanvas(
 									x = next.x.coerceIn(-halfW + COLLAGE_HALF, halfW - COLLAGE_HALF),
 									y = next.y.coerceIn(-halfH + COLLAGE_HALF, halfH - COLLAGE_HALF)
 								))
-							}
+							},
+							onRemove = { toggle(item) }
 						)
 					}
 				}
@@ -310,7 +316,8 @@ private fun DraggableImage(
 	item: ClosetItemData,
 	position: Offset,
 	canvasSize: IntSize,
-	onDragEnd: (Offset) -> Unit
+	onDragEnd: (Offset) -> Unit,
+	onRemove: () -> Unit
 ) {
 	var drag by remember { mutableStateOf(Offset.Zero) }
 	val halfW = canvasSize.width / 2f
@@ -322,12 +329,7 @@ private fun DraggableImage(
 	val previewModel = item.imageUrl ?: R.drawable.hanger
 	val isPlaceholder = item.imageUrl == null
 
-	AsyncImage(
-		model = previewModel,
-		contentDescription = "collage item",
-		contentScale = ContentScale.Fit,
-		colorFilter = if (isPlaceholder)
-			ColorFilter.tint(MaterialTheme.colorScheme.tertiary) else null,
+	Box(
 		modifier = Modifier
 			.offset {
 				IntOffset(
@@ -336,20 +338,47 @@ private fun DraggableImage(
 				)
 			}
 			.size(COLLAGE_ITEM_DP.dp)
-			.pointerInput(Unit) {
-				detectDragGestures(
-					onDragEnd = {
-						if (drag != Offset.Zero) {
-							onDragEnd(drag)
-							drag = Offset.Zero
+	) {
+		AsyncImage(
+			model = previewModel,
+			contentDescription = "collage item",
+			contentScale = ContentScale.Fit,
+			colorFilter = if (isPlaceholder)
+				ColorFilter.tint(MaterialTheme.colorScheme.tertiary) else null,
+			modifier = Modifier
+				.fillMaxSize()
+				.pointerInput(Unit) {
+					detectDragGestures(
+						onDragEnd = {
+							if (drag != Offset.Zero) {
+								onDragEnd(drag)
+								drag = Offset.Zero
+							}
+						},
+						onDragCancel = { drag = Offset.Zero },
+						onDrag = { change, d ->
+							change.consume()
+							drag += d
 						}
-					},
-					onDragCancel = { drag = Offset.Zero },
-					onDrag = { change, d ->
-						change.consume()
-						drag += d
-					}
-				)
-			}
-	)
+					)
+				}
+		)
+
+		Box(
+			modifier = Modifier
+				.align(Alignment.TopEnd)
+				.size(22.dp)
+				.clip(CircleShape)
+				.background(MaterialTheme.colorScheme.error)
+				.clickable(onClick = onRemove),
+			contentAlignment = Alignment.Center
+		) {
+			Icon(
+				imageVector = Icons.Default.Close,
+				contentDescription = stringResource(R.string.remove_prompt),
+				tint = MaterialTheme.colorScheme.onError,
+				modifier = Modifier.size(14.dp)
+			)
+		}
+	}
 }

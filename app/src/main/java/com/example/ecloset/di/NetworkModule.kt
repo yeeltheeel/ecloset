@@ -29,12 +29,17 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.time.LocalDate
 import java.util.concurrent.TimeUnit
+import javax.inject.Named
+import javax.inject.Provider
 import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
-	// gson
+
+	// ====================================================================
+	// Gson
+	// ====================================================================
 	@Provides @Singleton
 	fun provideGson(): Gson = GsonBuilder()
 		.registerTypeAdapter(LocalDate::class.java, JsonDeserializer<LocalDate> { json, _, _ ->
@@ -45,21 +50,24 @@ object NetworkModule {
 		})
 		.create()
 
-	// LoggingInterceptor
+	// ====================================================================
+	// Interceptors
+	// ====================================================================
 	@Provides @Singleton
-	fun provideLoggingInterceptor(): HttpLoggingInterceptor = HttpLoggingInterceptor().apply {
-		level = if (BuildConfig.DEBUG)
-			HttpLoggingInterceptor.Level.BODY
-		else
-			HttpLoggingInterceptor.Level.NONE
-	}
+	fun provideLoggingInterceptor(): HttpLoggingInterceptor =
+		HttpLoggingInterceptor().apply {
+			level = if (BuildConfig.DEBUG) HttpLoggingInterceptor.Level.BODY else HttpLoggingInterceptor.Level.NONE
+		}
 
-	// AuthInterceptor
 	@Provides @Singleton
-	fun provideAuthInterceptor(sessionManager: SessionManager): AuthInterceptor = AuthInterceptor(sessionManager)
+	fun provideAuthInterceptor(sessionManager: SessionManager): AuthInterceptor =
+		AuthInterceptor(sessionManager)
 
-	// base OkHttpClient
+	// ====================================================================
+	// OkHttpClients — MUST be @Named (two different OkHttpClient bindings)
+	// ====================================================================
 	@Provides @Singleton
+	@Named("BaseClient")
 	fun provideBaseOkHttpClient(
 		loggingInterceptor: HttpLoggingInterceptor,
 		authInterceptor: AuthInterceptor
@@ -71,64 +79,86 @@ object NetworkModule {
 		.addInterceptor(authInterceptor)
 		.build()
 
-	// AuthRetrofit
 	@Provides @Singleton
-	fun provideAuthRetrofit(baseClient: OkHttpClient, gson: Gson): Retrofit =
-		Retrofit.Builder()
-			.baseUrl(BuildConfig.BASE_URL)
-			.client(baseClient)
-			.addConverterFactory(GsonConverterFactory.create(gson))
-			.build()
-
-	// AuthApi
-	@Provides @Singleton
-	fun provideAuthApi(authRetrofit: Retrofit): AuthApi = authRetrofit.create(AuthApi::class.java)
-
-	// main OkHttpClient
-	@Provides @Singleton
+	@Named("MainClient")
 	fun provideMainOkHttpClient(
-		baseClient: OkHttpClient,
+		@Named("BaseClient") baseClient: OkHttpClient,
 		sessionManager: SessionManager,
-		authApi: AuthApi
+		authApi: Provider<AuthApi>            // Provider — breaks the cycle
 	): OkHttpClient = baseClient.newBuilder()
 		.authenticator(TokenAuthenticator(sessionManager, authApi))
 		.build()
 
-	// retrofit
+	// ====================================================================
+	// Retrofit — MUST be @Named (two different Retrofit bindings)
+	// ====================================================================
 	@Provides @Singleton
-	fun provideMainRetrofit(mainClient: OkHttpClient, gson: Gson): Retrofit =
-		Retrofit.Builder()
-			.baseUrl(BuildConfig.BASE_URL)
-			.client(mainClient)
-			.addConverterFactory(GsonConverterFactory.create(gson))
-			.build()
-
-	// api
-	@Provides @Singleton
-	fun provideClothesApi(retrofit: Retrofit): ClothesApi = retrofit.create(ClothesApi::class.java)
-
-	@Provides @Singleton
-	fun provideOutfitsApi(retrofit: Retrofit): OutfitsApi = retrofit.create(OutfitsApi::class.java)
+	@Named("AuthRetrofit")
+	fun provideAuthRetrofit(
+		@Named("BaseClient") baseClient: OkHttpClient,
+		gson: Gson
+	): Retrofit = Retrofit.Builder()
+		.baseUrl(BuildConfig.BASE_URL)
+		.client(baseClient)
+		.addConverterFactory(GsonConverterFactory.create(gson))
+		.build()
 
 	@Provides @Singleton
-	fun provideUserApi(retrofit: Retrofit): UserApi = retrofit.create(UserApi::class.java)
+	@Named("MainRetrofit")
+	fun provideMainRetrofit(
+		@Named("MainClient") mainClient: OkHttpClient,
+		gson: Gson
+	): Retrofit = Retrofit.Builder()
+		.baseUrl(BuildConfig.BASE_URL)
+		.client(mainClient)
+		.addConverterFactory(GsonConverterFactory.create(gson))
+		.build()
+
+	// ====================================================================
+	// APIs — each consumes its properly-qualified Retrofit
+	// ====================================================================
+	@Provides @Singleton
+	fun provideAuthApi(@Named("AuthRetrofit") retrofit: Retrofit): AuthApi =
+		retrofit.create(AuthApi::class.java)
 
 	@Provides @Singleton
-	fun provideWeatherApi(retrofit: Retrofit): WeatherApi = retrofit.create(WeatherApi::class.java)
-
-	// remote data sources
-	@Provides @Singleton
-	fun provideClothesRemoteDS(api: ClothesApi) = ClothesRemoteDataSource(api)
+	fun provideClothesApi(@Named("MainRetrofit") retrofit: Retrofit): ClothesApi =
+		retrofit.create(ClothesApi::class.java)
 
 	@Provides @Singleton
-	fun provideOutfitsRemoteDS(api: OutfitsApi, gson: Gson) = OutfitsRemoteDataSource(api, gson)
+	fun provideOutfitsApi(@Named("MainRetrofit") retrofit: Retrofit): OutfitsApi =
+		retrofit.create(OutfitsApi::class.java)
 
 	@Provides @Singleton
-	fun provideUserRemoteDS(api: UserApi) = UserRemoteDataSource(api)
+	fun provideUserApi(@Named("MainRetrofit") retrofit: Retrofit): UserApi =
+		retrofit.create(UserApi::class.java)
 
 	@Provides @Singleton
-	fun provideAuthRemoteDS(api: AuthApi, sessionManager: SessionManager) = AuthRemoteDataSource(api, sessionManager)
+	fun provideWeatherApi(@Named("MainRetrofit") retrofit: Retrofit): WeatherApi =
+		retrofit.create(WeatherApi::class.java)
+
+	// ====================================================================
+	// Data sources
+	// ====================================================================
+	@Provides @Singleton
+	fun provideAuthRemoteDS(
+		api: AuthApi,
+		sessionManager: SessionManager
+	): AuthRemoteDataSource = AuthRemoteDataSource(api, sessionManager)
 
 	@Provides @Singleton
-	fun provideWeatherRemoteDS(api: WeatherApi, gson: Gson) = WeatherRemoteDataSource(api, gson)
+	fun provideClothesRemoteDS(api: ClothesApi): ClothesRemoteDataSource =
+		ClothesRemoteDataSource(api)
+
+	@Provides @Singleton
+	fun provideOutfitsRemoteDS(api: OutfitsApi, gson: Gson): OutfitsRemoteDataSource =
+		OutfitsRemoteDataSource(api, gson)
+
+	@Provides @Singleton
+	fun provideUserRemoteDS(api: UserApi): UserRemoteDataSource =
+		UserRemoteDataSource(api)
+
+	@Provides @Singleton
+	fun provideWeatherRemoteDS(api: WeatherApi, gson: Gson): WeatherRemoteDataSource =
+		WeatherRemoteDataSource(api, gson)
 }

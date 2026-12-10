@@ -6,11 +6,9 @@
 		functions:
 			connect backend in full:
 				dto, enums
-				Return type mismatch: expected 'Result<UserInfo>', actual 'Result<Any>'.
 			implement theme viewmodel
 		widgets:
 			location select
-			collage remove added item + singleton
 			filters block on closet
 			filters popup on outfits
 			outfit preview card grays out if item not available (check field from db)

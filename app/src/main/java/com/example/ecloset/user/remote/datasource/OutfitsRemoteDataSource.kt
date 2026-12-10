@@ -17,41 +17,41 @@ class OutfitsRemoteDataSource @Inject constructor(
 	private val api: OutfitsApi,
 	private val gson: Gson
 ) {
-	suspend fun getAllOutfits() = safeApiCall {
-		api.getAllOutfits()
+	suspend fun getAllOutfits(): Result<List<OutfitItemData>> = safeApiCall {
+		api.getAllOutfits().map { it.toUi() }
 	}
 
-	suspend fun getOutfit(id: Int) = safeApiCall {
-		api.getOutfit(id)
+	suspend fun getOutfit(id: Int): Result<OutfitItemData> = safeApiCall {
+		api.getOutfit(id).toUi()
 	}
 
-	suspend fun deleteOutfit(id: Int) = safeApiCall {
+	suspend fun deleteOutfit(id: Int): Result<Unit> = safeApiCall {
 		api.deleteOutfit(id)
 	}
 
-	suspend fun wearOutfit(id: Int) = safeApiCall {
-		api.wearOutfit(id)
+	suspend fun wearOutfit(id: Int): Result<OutfitItemData> = safeApiCall {
+		api.wearOutfit(id).toUi()
 	}
 
-	suspend fun addItemToOutfit(outfitId: Int, itemId: Int) = safeApiCall {
-		api.addItemToOutfit(outfitId, itemId)
+	suspend fun addItemToOutfit(outfitId: Int, itemId: Int): Result<OutfitItemData> = safeApiCall {
+		api.addItemToOutfit(outfitId, itemId).toUi()
 	}
 
-	suspend fun replaceItemInOutfit(outfitId: Int, oldId: Int, newId: Int) = safeApiCall {
-		api.replaceItemInOutfit(outfitId, oldId, newId)
+	suspend fun replaceItemInOutfit(outfitId: Int, oldId: Int, newId: Int): Result<OutfitItemData> = safeApiCall {
+		api.replaceItemInOutfit(outfitId, oldId, newId).toUi()
 	}
 
-	// mutlipart create/update
-	suspend fun createOutfit(req: OutfitCreateRequest, imageBytes: ByteArray): Result<OutfitItemDto> = safeApiCall {
+	// multipart create/update
+	suspend fun createOutfit(req: OutfitCreateRequest, imageBytes: ByteArray): Result<OutfitItemData> = safeApiCall {
 		val jsonData = gson.toJson(req)
 		val dataPart = jsonData.toRequestBody("application/json".toMediaType())
 		val imagePart = MultipartBody.Part.createFormData(
 			"image", "outfit.jpg", imageBytes.toRequestBody("image/*".toMediaType())
 		)
-		api.createOutfit(dataPart, imagePart)
+		api.createOutfit(dataPart, imagePart).toUi()
 	}
 
-	suspend fun updateOutfit(id: Int, req: OutfitUpdateRequest, imageBytes: ByteArray?): Result<OutfitItemDto> = safeApiCall {
+	suspend fun updateOutfit(id: Int, req: OutfitUpdateRequest, imageBytes: ByteArray?): Result<OutfitItemData> = safeApiCall {
 		val jsonData = gson.toJson(req)
 		val dataPart = jsonData.toRequestBody("application/json".toMediaType())
 		val imagePart = imageBytes?.let {
@@ -59,31 +59,31 @@ class OutfitsRemoteDataSource @Inject constructor(
 				"image", "outfit.jpg", it.toRequestBody("image/*".toMediaType())
 			)
 		}
-		api.updateOutfit(id, dataPart, imagePart)
+		api.updateOutfit(id, dataPart, imagePart).toUi()
 	}
 
 	// filters
-	suspend fun getOutfitsByWeather() = safeApiCall {
-		api.getOutfitsByWeather()
+	suspend fun getOutfitsByWeather(): Result<List<OutfitItemData>> = safeApiCall {
+		api.getOutfitsByWeather().map { it.toUi() }
 	}
 
-	suspend fun getUnavailableOutfits() = safeApiCall {
-		api.getUnavailableOutfits()
+	suspend fun getUnavailableOutfits(): Result<List<OutfitItemData>> = safeApiCall {
+		api.getUnavailableOutfits().map { it.toUi() }
 	}
 
-	suspend fun getOutfitsByTimesWorn(count: Int) = safeApiCall {
-		api.getOutfitsByTimesWorn(count)
+	suspend fun getOutfitsByTimesWorn(count: Int): Result<List<OutfitItemData>> = safeApiCall {
+		api.getOutfitsByTimesWorn(count).map { it.toUi() }
 	}
 
-	suspend fun getOutfitsByTemperature(temp: Int) = safeApiCall {
-		api.getOutfitsByTemperature(temp)
+	suspend fun getOutfitsByTemperature(temp: Int): Result<List<OutfitItemData>> = safeApiCall {
+		api.getOutfitsByTemperature(temp).map { it.toUi() }
 	}
 
-	suspend fun getOutfitsByOccasion(occasion: String) = safeApiCall {
-		api.getOutfitsByOccasion(occasion)
+	suspend fun getOutfitsByOccasion(occasion: String): Result<List<OutfitItemData>> = safeApiCall {
+		api.getOutfitsByOccasion(occasion).map { it.toUi() }
 	}
 
-	suspend fun getOutfitsByColor(color: String) = safeApiCall {
-		api.getOutfitsByColor(color)
+	suspend fun getOutfitsByColor(color: String): Result<List<OutfitItemData>> = safeApiCall {
+		api.getOutfitsByColor(color).map { it.toUi() }
 	}
 }
