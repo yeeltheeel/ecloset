@@ -71,11 +71,13 @@ fun NewItemPage(
 			}
 			item {
 				var pendingUri by remember { mutableStateOf<Uri?>(null) }
+				var noImage by remember { mutableStateOf(true) }
 				val photoPicker = rememberLauncherForActivityResult(
 					contract = ActivityResultContracts.PickVisualMedia()
 				) { uri: Uri? ->
 					if (uri != null) {
 						pendingUri = uri
+						noImage = false
 					}
 				}
 				val previewModel = pendingUri?.toString() ?: R.drawable.hanger
@@ -91,7 +93,9 @@ fun NewItemPage(
 						model = previewModel,
 						contentDescription = null,
 						contentScale = ContentScale.Fit,
-						colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.tertiary),
+						colorFilter = if (noImage)
+							ColorFilter.tint(MaterialTheme.colorScheme.tertiary)
+						else null,
 						modifier = Modifier
 							.width(150.dp)
 					)

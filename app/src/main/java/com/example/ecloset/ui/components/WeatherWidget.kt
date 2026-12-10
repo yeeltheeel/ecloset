@@ -76,7 +76,7 @@ private fun ErrorContent(
 	Column(
 		modifier = Modifier
 			.fillMaxSize()
-			.padding(16.dp),
+			.padding(4.dp),
 		verticalArrangement = Arrangement.Center,
 		horizontalAlignment = Alignment.CenterHorizontally
 	) {
@@ -108,7 +108,7 @@ private fun SuccessContent(
 			.fillMaxHeight()
 			.padding(
 				vertical = 16.dp,
-				horizontal = 16.dp
+				horizontal = 8.dp
 			),
 		verticalAlignment = Alignment.CenterVertically,
 		horizontalArrangement = Arrangement.Center

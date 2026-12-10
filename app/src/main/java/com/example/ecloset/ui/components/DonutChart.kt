@@ -49,9 +49,9 @@ private val colors = listOf(
 	Color(0xFFA97BC4),
 	Color(0xFFC97C9C),
 	Color(0xFFD97C9A),
-	Color(0xFFC97C7C),
-	Color(0xFFE09368),
 	Color(0xFFE0B15A),
+	Color(0xFFE09368),
+	Color(0xFFC97C7C),
 	Color(0xFFC9A87C),
 	Color(0xFF8FAF9C)
 )

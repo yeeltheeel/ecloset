@@ -60,6 +60,18 @@ fun AboutPage(
 					navController = navController
 				)
 			}
+			item {
+				Text(
+					text = stringResource(R.string.about_description),
+					style = MaterialTheme.typography.bodyMedium,
+					color = MaterialTheme.colorScheme.onSurfaceVariant,
+					textAlign = TextAlign.Center,
+					modifier = Modifier
+						.fillMaxWidth()
+						.padding(horizontal = 16.dp)
+				)
+				Spacer(modifier = Modifier.padding(8.dp))
+			}
 			item{
 				Image(
 					painter = painterResource(R.drawable.pigeon),
@@ -73,18 +85,6 @@ fun AboutPage(
 						)
 						.clip(RoundedCornerShape(20.dp))
 				)
-			}
-			item {
-				Text(
-					text = stringResource(R.string.about_description),
-					style = MaterialTheme.typography.bodyMedium,
-					color = MaterialTheme.colorScheme.onSurfaceVariant,
-					textAlign = TextAlign.Center,
-					modifier = Modifier
-						.fillMaxWidth()
-						.padding(horizontal = 16.dp)
-				)
-				Spacer(modifier = Modifier.padding(8.dp))
 			}
 			item {
 				ListItem(

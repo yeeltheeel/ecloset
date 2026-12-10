@@ -139,7 +139,7 @@ class LocalDataSource @Inject constructor() {
 	}
 
 	fun getItemsByWeather(): Result<List<ClosetItemData>> = Result.success(mockClothes.toList())
-	fun getItemsByTimesWorn(count: Int): Result<List<ClosetItemData>> = Result.success(mockClothes.toList())
+	fun getItemsByTimesWorn(count: Int): Result<List<ClosetItemData>> = Result.success(emptyList())
 	fun getItemsByTemperature(temp: Int): Result<List<ClosetItemData>> = Result.success(mockClothes.toList())
 	fun getItemsByOccasion(occasion: String): Result<List<ClosetItemData>> {
 		return Result.success(mockClothes.filter { it.occasion == occasion })

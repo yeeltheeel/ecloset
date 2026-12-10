@@ -4,11 +4,11 @@
 /* todo:
 	main:
 		functions:
-			connect backend in full:
-				dto, enums
+			connect backend in full
 			implement theme viewmodel
 		widgets:
 			location select
+			birthday setup
 			filters block on closet
 			filters popup on outfits
 			outfit preview card grays out if item not available (check field from db)

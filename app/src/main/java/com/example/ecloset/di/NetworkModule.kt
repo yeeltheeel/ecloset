@@ -36,10 +36,6 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
-
-	// ====================================================================
-	// Gson
-	// ====================================================================
 	@Provides @Singleton
 	fun provideGson(): Gson = GsonBuilder()
 		.registerTypeAdapter(LocalDate::class.java, JsonDeserializer<LocalDate> { json, _, _ ->
@@ -50,9 +46,6 @@ object NetworkModule {
 		})
 		.create()
 
-	// ====================================================================
-	// Interceptors
-	// ====================================================================
 	@Provides @Singleton
 	fun provideLoggingInterceptor(): HttpLoggingInterceptor =
 		HttpLoggingInterceptor().apply {
@@ -63,9 +56,6 @@ object NetworkModule {
 	fun provideAuthInterceptor(sessionManager: SessionManager): AuthInterceptor =
 		AuthInterceptor(sessionManager)
 
-	// ====================================================================
-	// OkHttpClients — MUST be @Named (two different OkHttpClient bindings)
-	// ====================================================================
 	@Provides @Singleton
 	@Named("BaseClient")
 	fun provideBaseOkHttpClient(
@@ -84,14 +74,13 @@ object NetworkModule {
 	fun provideMainOkHttpClient(
 		@Named("BaseClient") baseClient: OkHttpClient,
 		sessionManager: SessionManager,
-		authApi: Provider<AuthApi>            // Provider — breaks the cycle
+		authApi: Provider<AuthApi>
 	): OkHttpClient = baseClient.newBuilder()
-		.authenticator(TokenAuthenticator(sessionManager, authApi))
+		.authenticator(
+			TokenAuthenticator(sessionManager, authApi)
+		)
 		.build()
 
-	// ====================================================================
-	// Retrofit — MUST be @Named (two different Retrofit bindings)
-	// ====================================================================
 	@Provides @Singleton
 	@Named("AuthRetrofit")
 	fun provideAuthRetrofit(
@@ -114,9 +103,6 @@ object NetworkModule {
 		.addConverterFactory(GsonConverterFactory.create(gson))
 		.build()
 
-	// ====================================================================
-	// APIs — each consumes its properly-qualified Retrofit
-	// ====================================================================
 	@Provides @Singleton
 	fun provideAuthApi(@Named("AuthRetrofit") retrofit: Retrofit): AuthApi =
 		retrofit.create(AuthApi::class.java)
@@ -137,9 +123,6 @@ object NetworkModule {
 	fun provideWeatherApi(@Named("MainRetrofit") retrofit: Retrofit): WeatherApi =
 		retrofit.create(WeatherApi::class.java)
 
-	// ====================================================================
-	// Data sources
-	// ====================================================================
 	@Provides @Singleton
 	fun provideAuthRemoteDS(
 		api: AuthApi,

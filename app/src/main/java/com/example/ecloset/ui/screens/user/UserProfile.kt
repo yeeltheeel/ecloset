@@ -250,6 +250,33 @@ fun UserProfile(
 							vertical = 8.dp
 						),
 					onClick = {
+						// save
+					}
+				) {
+					Text(
+						text = stringResource(com.example.ecloset.R.string.save_prompt),
+						modifier = Modifier
+							.fillMaxWidth()
+							.padding(
+								horizontal = 16.dp,
+								vertical = 12.dp
+							),
+						style = MaterialTheme.typography.titleLarge,
+						color = MaterialTheme.colorScheme.onPrimary,
+						textAlign = TextAlign.Center
+					)
+				}
+			}
+			item {
+				Spacer(modifier = Modifier.padding(vertical = 8.dp))
+				Button(
+					modifier = Modifier
+						.fillMaxWidth()
+						.padding(
+							horizontal = 50.dp,
+							vertical = 8.dp
+						),
+					onClick = {
 						userViewModel.logOut()
 					}
 				) {
